@@ -19,7 +19,7 @@ enhancement script; what is in the repository is what is served.
 | `index.html`            | The whole page: semantic sections, inline SVG Career Trace, inline SVG architecture plates, and Field Notes.  |
 | `styles.css`            | All styling. Paired light/dark design tokens live in `:root`; everything else is component-scoped + print.    |
 | `main.js`               | Progressive enhancement only — every controller degrades cleanly without JavaScript.                          |
-| `images/`               | Only assets actively referenced by the page (the MDPI Energies HVAC plots and the favicon).                   |
+| `images/`               | Only assets actively referenced by the page (the MDPI Energies HVAC plots, Open Graph social card, and the favicon). |
 | `_config.yml`           | GitHub Pages configuration (excludes dev-only test tooling and internal docs from deployment).                |
 | `tests/`, `package.json`| Dev-only Playwright verification suite (zero runtime or build dependencies for the published site).           |
 
