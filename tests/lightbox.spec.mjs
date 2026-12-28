@@ -104,9 +104,12 @@ test.describe("Multi-plate lightbox", () => {
    }) => {
       await page.goto("/");
 
-      // Inject an inline SVG plate trigger matching the structure tickets #16 and #17 will add
-      await page.evaluate(() => {
+      // Inject an inline SVG plate trigger right before the first raster figure so Next traverses directly into a raster plate
+      const injectedIndex = await page.evaluate(() => {
          const figuresBody = document.querySelector("#figures .section__body");
+         const firstRasterFigure = Array.from(figuresBody.querySelectorAll("figure.figure")).find(
+            (fig) => Boolean(fig.querySelector(".plate__button img"))
+         );
          const figure = document.createElement("figure");
          figure.className = "figure";
          figure.innerHTML = `
@@ -129,7 +132,13 @@ test.describe("Multi-plate lightbox", () => {
                </button>
             </div>
          `;
-         figuresBody.prepend(figure);
+         if (firstRasterFigure) {
+            figuresBody.insertBefore(figure, firstRasterFigure);
+         } else {
+            figuresBody.prepend(figure);
+         }
+         const allButtons = Array.from(document.querySelectorAll("#figures .plate__button"));
+         return allButtons.findIndex((btn) => btn.id === "test-svg-trigger") + 1;
       });
 
       const triggers = page.locator("#figures .plate__button");
@@ -139,7 +148,7 @@ test.describe("Multi-plate lightbox", () => {
 
       const dialog = page.getByRole("dialog", { name: /enlarged figure/i });
       await expect(dialog).toBeVisible();
-      await expect(dialog.locator(".lightbox__counter")).toHaveText(`1 / ${total}`);
+      await expect(dialog.locator(".lightbox__counter")).toHaveText(`${injectedIndex} / ${total}`);
       await expect(dialog.locator(".lightbox__cap")).toHaveText("Sanitized inline SVG architecture plate.");
 
       const modalSvg = dialog.locator(".lightbox__stage svg");
@@ -186,12 +195,12 @@ test.describe("Multi-plate lightbox", () => {
 
       // Traverse to next (raster) plate and back to inline SVG plate
       await dialog.getByRole("button", { name: /next/i }).click();
-      await expect(dialog.locator(".lightbox__counter")).toHaveText(`2 / ${total}`);
+      await expect(dialog.locator(".lightbox__counter")).toHaveText(`${injectedIndex + 1} / ${total}`);
       await expect(dialog.locator(".lightbox__stage img")).toBeVisible();
       await expect(dialog.locator(".lightbox__stage svg")).toHaveCount(0);
 
       await dialog.getByRole("button", { name: /previous/i }).click();
-      await expect(dialog.locator(".lightbox__counter")).toHaveText(`1 / ${total}`);
+      await expect(dialog.locator(".lightbox__counter")).toHaveText(`${injectedIndex} / ${total}`);
       await expect(dialog.locator(".lightbox__stage svg")).toBeVisible();
       await expect(dialog.locator(".lightbox__stage img")).toHaveCount(0);
    });
