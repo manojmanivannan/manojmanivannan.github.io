@@ -51,6 +51,16 @@ test.describe("Fig. 2 — MDPI HVAC forecasting plate", () => {
       await expect(firstImg).toHaveAttribute("src", "images/hourAheadPred.PNG");
       await expect(secondImg).toHaveAttribute("src", "images/tempVsAc.PNG");
 
+      await expect
+         .poll(() =>
+            fig2.evaluate((el) =>
+               Array.from(el.querySelectorAll(".plate__button img")).every(
+                  (img) => img.complete && img.naturalWidth > 0
+               )
+            )
+         )
+         .toBe(true);
+
       const frameMetrics = await fig2.evaluate((el) => {
          const btns = Array.from(el.querySelectorAll(".plate__button"));
          const sheets = btns.map((btn) => btn.querySelector(".plate__sheet") || btn);
