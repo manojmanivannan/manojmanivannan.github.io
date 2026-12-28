@@ -365,54 +365,216 @@
                   </figcaption>
                </figure>
 
-               <figure class="figure">
-                  <div class="plate plate--pair">
-                     <button class="plate__button" type="button"
-                        data-caption="Hour-ahead prediction of HVAC energy consumption."
-                        aria-label="Enlarge figure: hour-ahead HVAC consumption prediction">
-                        <img src="images/hourAheadPred.PNG" width="1855" height="1106" loading="lazy" decoding="async"
-                           alt="Line chart comparing predicted and measured hour-ahead air-conditioning consumption.">
-                     </button>
-                     <button class="plate__button" type="button"
-                        data-caption="Indoor temperature against energy consumption."
-                        aria-label="Enlarge figure: temperature against air-conditioning consumption">
-                        <img src="images/tempVsAc.PNG" width="1499" height="863" loading="lazy" decoding="async"
-                           alt="Scatter plot of outdoor temperature against air-conditioning energy consumption.">
-                     </button>
+               <figure class="figure" id="fig-hvac">
+                  <div class="plate plate--pair plate--journal">
+                     <div class="plate__item">
+                        <button class="plate__button" type="button"
+                           data-caption="Fig. 2a — Hour-ahead prediction of residential HVAC energy consumption (~85% accuracy)."
+                           aria-label="Enlarge figure 2a: hour-ahead HVAC consumption prediction">
+                           <span class="plate__sheet">
+                              <img src="images/hourAheadPred.PNG" width="1855" height="1106" loading="lazy"
+                                 decoding="async"
+                                 alt="Line chart comparing predicted and measured hour-ahead air-conditioning consumption across twelve days in August 2014.">
+                           </span>
+                        </button>
+                        <span class="plate__label">2a · Hour-ahead power forecast (Aug 2014)</span>
+                     </div>
+                     <div class="plate__item">
+                        <button class="plate__button" type="button"
+                           data-caption="Fig. 2b — Outdoor temperature against air-conditioning energy consumption."
+                           aria-label="Enlarge figure 2b: outdoor temperature against air-conditioning consumption">
+                           <span class="plate__sheet">
+                              <img src="images/tempVsAc.PNG" width="1499" height="863" loading="lazy" decoding="async"
+                                 alt="Dual-axis time-series chart plotting outdoor temperature against residential air-conditioning power consumption.">
+                           </span>
+                        </button>
+                        <span class="plate__label">2b · Outdoor temperature vs. AC load</span>
+                     </div>
                   </div>
                   <figcaption class="figcap">
                      <span class="figcap__no">Fig. 2</span>
-                     <span class="figcap__body"><b>Energy forecasting for HVAC systems.</b> Hour-ahead and seasonal
-                        predictions from a comparison of artificial neural networks, support vector machines and
-                        random forests, at about 85% accuracy. Published in <a
-                           href="https://www.mdpi.com/1996-1073/10/11/1905" target="_blank"
-                           rel="noopener noreferrer">Energies (MDPI), 2017</a>.</span>
+                     <span class="figcap__body"><b>~85% accuracy on hour-ahead HVAC load forecasting for smart-grid
+                           demand response.</b> Comparing artificial neural networks, support vector machines and
+                        random forests on residential air-conditioning telemetry demonstrates short-horizon load
+                        predictions usable for peak-shaving and grid-balancing schedules alongside outdoor
+                        temperature trends. Published in <a href="https://www.mdpi.com/1996-1073/10/11/1905"
+                           target="_blank" rel="noopener noreferrer">Energies (MDPI), 2017</a>.</span>
                   </figcaption>
                </figure>
 
-               <figure class="figure">
-                  <div class="plate plate--pair">
+               <figure class="figure" id="fig-telecom-signalling">
+                  <div class="plate plate--vector">
                      <button class="plate__button" type="button"
-                        data-caption="Correlation of principal components with casual rentals."
-                        aria-label="Enlarge figure: principal component correlations">
-                        <img src="images/spearman.png" width="864" height="864" loading="lazy" decoding="async"
-                           alt="Heatmap of Spearman correlations between eleven principal components and casual rentals.">
-                     </button>
-                     <button class="plate__button" type="button"
-                        data-caption="Predicted against actual rentals for the scikit-learn linear regressor."
-                        aria-label="Enlarge figure: predicted against actual rentals">
-                        <img src="images/sklean_Linear_bike.png" width="864" height="864" loading="lazy"
-                           decoding="async"
-                           alt="Scatter plot of predicted against actual rental counts with a regression line.">
+                        data-caption="Sanitized conceptual architecture: multi-agent telecom signalling fault investigation."
+                        aria-label="Enlarge figure 3: multi-agent telecom signalling fault investigation architecture">
+                        <svg class="sig-plate" viewBox="0 0 960 520" role="img"
+                           aria-labelledby="sig-plate-title sig-plate-desc" preserveAspectRatio="xMidYMid meet">
+                           <title id="sig-plate-title">Multi-agent telecom signalling fault investigation architecture</title>
+                           <desc id="sig-plate-desc">Sanitized conceptual architecture diagram in four stages. Stage 1
+                              ingests call ladders (SIP flows and 3G/4G/5G RRC traces), raw packet captures (PCAP
+                              payloads and timestamps), and protocol specification baselines (RFC and 3GPP rules).
+                              Stage 2 routes investigation through a multi-agent orchestrator with a triage planner,
+                              scoped context and handoff state, and an evidence synthesis gate. Stage 3 runs two
+                              parallel specialist engines: a deterministic RFC compliance engine verifying sequence,
+                              header, and timer rules, and an isolated analytical code runner executing bounded PCAP
+                              parsing and statistics in an ephemeral sandbox with no egress. Stage 4 produces a
+                              structured fault report containing ranked root causes, an annotated call ladder, RFC
+                              violation traces, and reproducible operator next steps.</desc>
+
+                           <defs>
+                              <marker id="sig-arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
+                                 markerHeight="6" orient="auto-start-reverse">
+                                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" class="sig-plate__arrow-ink" />
+                              </marker>
+                              <marker id="sig-arrow-signal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
+                                 markerHeight="6" orient="auto-start-reverse">
+                                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" class="sig-plate__arrow-signal" />
+                              </marker>
+                           </defs>
+
+                           <rect class="sig-plate__bg" x="0.5" y="0.5" width="959" height="519" />
+
+                           <!-- Plate header -->
+                           <text class="sig-plate__meta" x="20" y="30" text-anchor="start">CONCEPTUAL ARCHITECTURE · SANITIZED PATTERN</text>
+                           <text class="sig-plate__meta" x="940" y="30" text-anchor="end">3G / 4G / 5G SIGNALLING TRIAGE</text>
+                           <line class="sig-plate__rule" x1="20" y1="44" x2="940" y2="44" />
+
+                           <!-- Stage column headers -->
+                           <text class="sig-plate__stage" x="20" y="68">01 / TELEMETRY INGEST</text>
+                           <text class="sig-plate__stage" x="238" y="68">02 / ORCHESTRATION</text>
+                           <text class="sig-plate__stage" x="476" y="68">03 / VERIFICATION &amp; EXECUTION</text>
+                           <text class="sig-plate__stage" x="740" y="68">04 / EVIDENCE OUTPUT</text>
+
+                           <!-- Column 1: Telemetry Ingest -->
+                           <g>
+                              <rect class="sig-plate__box" x="20" y="86" width="184" height="92" />
+                              <text class="sig-plate__title" x="112" y="114" text-anchor="middle">Call Ladders</text>
+                              <text class="sig-plate__sub" x="112" y="138" text-anchor="middle">SIP flows · RRC states</text>
+                              <text class="sig-plate__sub" x="112" y="157" text-anchor="middle">3G / 4G / 5G traces</text>
+
+                              <rect class="sig-plate__box" x="20" y="198" width="184" height="92" />
+                              <text class="sig-plate__title" x="112" y="226" text-anchor="middle">Packet Captures</text>
+                              <text class="sig-plate__sub" x="112" y="250" text-anchor="middle">Raw PCAP payloads</text>
+                              <text class="sig-plate__sub" x="112" y="269" text-anchor="middle">headers &amp; timestamps</text>
+
+                              <rect class="sig-plate__box sig-plate__box--dashed" x="20" y="310" width="184" height="92" />
+                              <text class="sig-plate__title" x="112" y="338" text-anchor="middle">Protocol Specs</text>
+                              <text class="sig-plate__sub" x="112" y="362" text-anchor="middle">RFC &amp; 3GPP baselines</text>
+                              <text class="sig-plate__sub" x="112" y="381" text-anchor="middle">timer &amp; header rules</text>
+                           </g>
+
+                           <!-- Column 2: Multi-Agent Orchestrator -->
+                           <g>
+                              <rect class="sig-plate__box sig-plate__box--primary" x="238" y="86" width="200" height="316" />
+                              <text class="sig-plate__eyebrow" x="338" y="108" text-anchor="middle">MULTI-AGENT PLANE</text>
+                              <text class="sig-plate__title sig-plate__title--lg" x="338" y="130" text-anchor="middle">Orchestrator</text>
+                              <line class="sig-plate__rule" x1="254" y1="142" x2="422" y2="142" />
+
+                              <rect class="sig-plate__subbox" x="254" y="156" width="168" height="64" />
+                              <text class="sig-plate__node" x="338" y="181" text-anchor="middle">Triage Planner</text>
+                              <text class="sig-plate__sub" x="338" y="202" text-anchor="middle">Route &amp; scope fault</text>
+
+                              <rect class="sig-plate__subbox" x="254" y="234" width="168" height="64" />
+                              <text class="sig-plate__node" x="338" y="259" text-anchor="middle">Context &amp; Handoff</text>
+                              <text class="sig-plate__sub" x="338" y="280" text-anchor="middle">Scoped state &amp; trace</text>
+
+                              <rect class="sig-plate__subbox sig-plate__subbox--signal" x="254" y="312" width="168" height="76" />
+                              <text class="sig-plate__node" x="338" y="336" text-anchor="middle">Evidence Synthesis</text>
+                              <text class="sig-plate__sub" x="338" y="356" text-anchor="middle">Correlate findings</text>
+                              <text class="sig-plate__signal-label" x="338" y="374" text-anchor="middle">Grounded gate</text>
+                           </g>
+
+                           <!-- Column 3: Verification & Execution -->
+                           <g>
+                              <rect class="sig-plate__box sig-plate__box--primary" x="476" y="86" width="228" height="144" />
+                              <text class="sig-plate__eyebrow sig-plate__eyebrow--signal" x="492" y="109">DETERMINISTIC</text>
+                              <text class="sig-plate__title sig-plate__title--lg" x="492" y="131">RFC Compliance Engine</text>
+                              <line class="sig-plate__rule" x1="492" y1="144" x2="688" y2="144" />
+                              <text class="sig-plate__sub" x="492" y="166">– Sequence &amp; state checks</text>
+                              <text class="sig-plate__sub" x="492" y="187">– Mandatory header rules</text>
+                              <text class="sig-plate__sub" x="492" y="208">– Timer &amp; cause-code diff</text>
+
+                              <rect class="sig-plate__box sig-plate__box--primary" x="476" y="256" width="228" height="146" />
+                              <rect class="sig-plate__sandbox-ring" x="482" y="262" width="216" height="134" />
+                              <text class="sig-plate__eyebrow" x="496" y="283">ISOLATED SANDBOX</text>
+                              <text class="sig-plate__title sig-plate__title--lg" x="496" y="305">Analytical Code Runner</text>
+                              <line class="sig-plate__rule" x1="496" y1="318" x2="684" y2="318" />
+                              <text class="sig-plate__sub" x="496" y="340">– Ephemeral container</text>
+                              <text class="sig-plate__sub" x="496" y="361">– PCAP parsing &amp; stats</text>
+                              <text class="sig-plate__sub" x="496" y="382">– Bounded CPU, no egress</text>
+                           </g>
+
+                           <!-- Column 4: Structured Fault Report -->
+                           <g>
+                              <rect class="sig-plate__box sig-plate__box--primary" x="740" y="108" width="200" height="272" />
+                              <line class="sig-plate__accent-bar" x1="740" y1="108" x2="940" y2="108" />
+                              <text class="sig-plate__eyebrow sig-plate__eyebrow--signal" x="756" y="132">OUTPUT ARTIFACT</text>
+                              <text class="sig-plate__title sig-plate__title--lg" x="756" y="154">Fault Report</text>
+                              <line class="sig-plate__rule" x1="756" y1="168" x2="924" y2="168" />
+
+                              <text class="sig-plate__node" x="756" y="192">Ranked root causes</text>
+                              <text class="sig-plate__meta" x="756" y="210">evidence-backed</text>
+
+                              <text class="sig-plate__node" x="756" y="238">Annotated ladder</text>
+                              <text class="sig-plate__meta" x="756" y="256">fault frame &amp; hop</text>
+
+                              <text class="sig-plate__node" x="756" y="284">RFC violation trace</text>
+                              <text class="sig-plate__meta" x="756" y="302">clause + packet ref</text>
+
+                              <text class="sig-plate__node" x="756" y="330">Operator next steps</text>
+                              <text class="sig-plate__meta" x="756" y="348">reproducible query</text>
+                           </g>
+
+                           <!-- Data-flow edges -->
+                           <g fill="none">
+                              <!-- Col 1 -> Col 2 -->
+                              <path class="sig-plate__edge" d="M204 132 H234" marker-end="url(#sig-arrow-ink)" />
+                              <path class="sig-plate__edge" d="M204 244 H234" marker-end="url(#sig-arrow-ink)" />
+                              <path class="sig-plate__edge sig-plate__edge--dashed" d="M204 356 H234"
+                                 marker-end="url(#sig-arrow-ink)" />
+
+                              <!-- Col 2 <-> Col 3 -->
+                              <path class="sig-plate__edge sig-plate__edge--signal" d="M438 164 H472"
+                                 marker-end="url(#sig-arrow-signal)" />
+                              <path class="sig-plate__edge" d="M476 196 H442" marker-end="url(#sig-arrow-ink)" />
+                              <path class="sig-plate__edge" d="M438 300 H472" marker-end="url(#sig-arrow-ink)" />
+                              <path class="sig-plate__edge sig-plate__edge--signal" d="M476 334 H442"
+                                 marker-end="url(#sig-arrow-signal)" />
+
+                              <!-- Col 3 -> Col 4 -->
+                              <path class="sig-plate__edge sig-plate__edge--signal" d="M704 166 H736"
+                                 marker-end="url(#sig-arrow-signal)" />
+                              <path class="sig-plate__edge" d="M704 322 H736" marker-end="url(#sig-arrow-ink)" />
+
+                              <!-- Verified synthesis bus -> Fault Report -->
+                              <path class="sig-plate__edge sig-plate__edge--signal" d="M338 402 V432 H840 V384"
+                                 marker-end="url(#sig-arrow-signal)" />
+                           </g>
+
+                           <text class="sig-plate__signal-label" x="590" y="452" text-anchor="middle">Correlated hypothesis + verified protocol citations</text>
+
+                           <!-- Footer legend -->
+                           <line class="sig-plate__rule" x1="20" y1="472" x2="940" y2="472" />
+                           <g>
+                              <line class="sig-plate__edge sig-plate__edge--signal" x1="20" y1="494" x2="44" y2="494" />
+                              <text class="sig-plate__legend" x="52" y="498">Verified fault-evidence path</text>
+
+                              <line class="sig-plate__edge" x1="304" y1="494" x2="328" y2="494" />
+                              <text class="sig-plate__legend" x="336" y="498">Telemetry &amp; tool dispatch</text>
+
+                              <line class="sig-plate__edge sig-plate__edge--dashed" x1="576" y1="494" x2="600" y2="494" />
+                              <text class="sig-plate__legend" x="608" y="498">Reference specs &amp; sandbox isolation</text>
+                           </g>
+                        </svg>
                      </button>
                   </div>
                   <figcaption class="figcap">
                      <span class="figcap__no">Fig. 3</span>
-                     <span class="figcap__body"><b>Bike sharing.</b> Principal component analysis on the UCI
-                        bike-sharing dataset, then a linear regressor benchmarked against SGD and TPOT's automated
-                        pipeline. <a
-                           href="https://github.com/manojmanivannan/DataScience/blob/master/BikeSharing/PCA.ipynb"
-                           target="_blank" rel="noopener noreferrer">Notebook</a>.</span>
+                     <span class="figcap__body"><b>Multi-agent telecom signalling investigation (sanitized
+                           pattern).</b> A generalized architecture for automated call-failure triage across 3G, 4G
+                        and 5G signalling: an orchestrator pairs call ladders and raw packet captures with
+                        deterministic RFC compliance verification and sandboxed analytical code execution,
+                        synthesizing verified findings into a structured fault report.</span>
                   </figcaption>
                </figure>
             </div>
