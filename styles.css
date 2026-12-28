@@ -1304,6 +1304,259 @@ b {
    font-weight: 500;
 }
 
+/* Inline architecture SVG plate (Fig. 1) */
+.arch-svg {
+   display: block;
+   width: 100%;
+   height: auto;
+}
+
+.arch-marker {
+   fill: var(--ink-2);
+}
+
+.arch-marker--signal {
+   fill: var(--signal);
+}
+
+.arch-legend__frame {
+   fill: var(--paper);
+   stroke: var(--rule);
+   stroke-width: 1;
+}
+
+.arch-legend__title {
+   font-family: var(--mono);
+   font-size: 9.5px;
+   font-weight: 500;
+   letter-spacing: 0.08em;
+   fill: var(--ink-2);
+}
+
+.arch-legend__sub,
+.arch-legend__item {
+   font-family: var(--mono);
+   font-size: 9.5px;
+   fill: var(--ink-3);
+}
+
+.arch-legend__rule {
+   stroke: var(--rule);
+   stroke-width: 1;
+}
+
+.arch-legend__glyph {
+   fill: var(--paper-lift);
+   stroke: var(--ink-2);
+   stroke-width: 1;
+}
+
+.arch-legend__glyph--dashed {
+   stroke-dasharray: 3 2;
+}
+
+.arch-legend__glyph-rim {
+   fill: none;
+   stroke: var(--ink-2);
+   stroke-width: 1;
+}
+
+.arch-edge__path {
+   fill: none;
+   stroke: var(--ink-2);
+   stroke-width: 1.35;
+   stroke-linejoin: round;
+}
+
+.arch-pill__box {
+   fill: var(--paper-lift);
+   stroke: var(--rule-2);
+   stroke-width: 1;
+}
+
+.arch-pill__text {
+   font-family: var(--mono);
+   font-size: 10.5px;
+   fill: var(--ink-2);
+}
+
+.arch-pill__num {
+   font-weight: 500;
+   fill: var(--ink);
+}
+
+.arch-node__box {
+   fill: var(--paper);
+   stroke: var(--ink-2);
+   stroke-width: 1.35;
+}
+
+.arch-node--sandbox .arch-node__box {
+   stroke-dasharray: 5 3.5;
+}
+
+.arch-node__rim {
+   fill: none;
+   stroke: var(--ink-2);
+   stroke-width: 1.2;
+}
+
+.arch-node__title {
+   font-family: var(--serif);
+   font-size: 14px;
+   font-weight: 500;
+   fill: var(--ink);
+}
+
+.arch-node__sub {
+   font-family: var(--mono);
+   font-size: 10.5px;
+   fill: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+   .arch-node,
+   .arch-edge,
+   .arch-legend,
+   .arch-edge__path,
+   .arch-node__box,
+   .arch-node__rim,
+   .arch-pill__box {
+      transition: opacity 0.16s ease, stroke 0.16s ease;
+   }
+}
+
+.plate[data-step-active="true"] .arch-node {
+   opacity: 0.3;
+}
+
+.plate[data-step-active="true"] .arch-edge {
+   opacity: 0.2;
+}
+
+.plate[data-step-active="true"] .arch-legend {
+   opacity: 0.55;
+}
+
+.plate[data-step-active="true"] .arch-node.is-active {
+   opacity: 1;
+}
+
+.plate[data-step-active="true"] .arch-node.is-active .arch-node__box,
+.plate[data-step-active="true"] .arch-node.is-active .arch-node__rim {
+   stroke: var(--signal);
+   stroke-width: 1.75;
+}
+
+.plate[data-step-active="true"] .arch-edge.is-active {
+   opacity: 1;
+}
+
+.plate[data-step-active="true"] .arch-edge.is-active .arch-edge__path {
+   stroke: var(--signal);
+   stroke-width: 2;
+   marker-end: url(#fig1-arrow-signal);
+}
+
+.plate[data-step-active="true"] .arch-edge.is-active .arch-pill__box {
+   fill: var(--paper);
+   stroke: var(--signal);
+   stroke-width: 1.5;
+}
+
+.plate[data-step-active="true"] .arch-edge.is-active .arch-pill__text {
+   fill: var(--ink);
+}
+
+.plate[data-step-active="true"] .arch-edge.is-active .arch-pill__num {
+   fill: var(--signal);
+}
+
+/* Plate execution stepper (progressive enhancement) */
+.stepper {
+   margin-top: 12px;
+   padding-top: 12px;
+   border-top: 1px solid var(--rule);
+}
+
+.stepper[hidden] {
+   display: none;
+}
+
+.stepper__bar {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 6px;
+}
+
+.stepper__btn {
+   min-inline-size: 30px;
+   min-block-size: 28px;
+   padding: 4px 8px;
+   font-family: var(--mono);
+   font-size: 0.7rem;
+   line-height: 1.2;
+   font-variant-numeric: tabular-nums;
+   color: var(--ink-2);
+   background: var(--paper);
+   border: 1px solid var(--rule-2);
+   cursor: pointer;
+}
+
+.stepper__btn--all {
+   padding-inline: 10px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+   .stepper__btn {
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+   }
+}
+
+@media (hover: hover) {
+   .stepper__btn:hover {
+      color: var(--ink);
+      border-color: var(--signal);
+   }
+}
+
+.stepper__btn[aria-pressed="true"] {
+   color: var(--paper);
+   background: var(--signal);
+   border-color: var(--signal);
+   font-weight: 500;
+}
+
+.stepper__btn:focus-visible {
+   outline: 2px solid var(--signal);
+   outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+   .stepper__btn {
+      min-inline-size: 36px;
+      min-block-size: 36px;
+   }
+}
+
+@media (forced-colors: active) {
+   .stepper__btn[aria-pressed="true"] {
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+   }
+}
+
+.stepper__caption {
+   margin: 10px 0 0;
+   font-family: var(--mono);
+   font-size: 0.72rem;
+   line-height: 1.55;
+   color: var(--ink-2);
+   min-block-size: 2.2em;
+}
+
 /* ------------------------------------------------------------------
    Spec list (skills)
    ------------------------------------------------------------------ */
@@ -2016,8 +2269,41 @@ b {
    .contact__copy,
    .form,
    .lightbox,
-   .lightbox[open] {
-      display: none;
+   .lightbox[open],
+   .stepper {
+      display: none !important;
+   }
+
+   .plate[data-step-active="true"] .arch-node,
+   .plate[data-step-active="true"] .arch-edge,
+   .plate[data-step-active="true"] .arch-legend {
+      opacity: 1;
+   }
+
+   .plate[data-step-active="true"] .arch-node.is-active .arch-node__box,
+   .plate[data-step-active="true"] .arch-node.is-active .arch-node__rim {
+      stroke: var(--ink-2);
+      stroke-width: 1.35;
+   }
+
+   .plate[data-step-active="true"] .arch-edge.is-active .arch-edge__path {
+      stroke: var(--ink-2);
+      stroke-width: 1.35;
+      marker-end: url(#fig1-arrow);
+   }
+
+   .plate[data-step-active="true"] .arch-edge.is-active .arch-pill__box {
+      fill: var(--paper-lift);
+      stroke: var(--rule-2);
+      stroke-width: 1;
+   }
+
+   .plate[data-step-active="true"] .arch-edge.is-active .arch-pill__text {
+      fill: var(--ink-2);
+   }
+
+   .plate[data-step-active="true"] .arch-edge.is-active .arch-pill__num {
+      fill: var(--ink);
    }
 
    .hero {

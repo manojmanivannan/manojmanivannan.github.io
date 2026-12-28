@@ -75,6 +75,165 @@
       markSection();
    }
 
+   /* ---- Plate execution stepper ---------------------------------------
+      Declarative progressive enhancement for interactive architecture
+      plates. Without JS the stepper stays hidden and the full SVG renders
+      in its resting state. */
+   var stepperPlates = Array.prototype.slice.call(
+      document.querySelectorAll("[data-stepper-plate]")
+   );
+
+   stepperPlates.forEach(function (figure) {
+      var plate = figure.querySelector(".plate");
+      var stepper = figure.querySelector("[data-stepper]");
+      var toolbar = stepper ? stepper.querySelector('[role="toolbar"]') : null;
+      var captionEl = stepper ? stepper.querySelector("[data-stepper-caption]") : null;
+      var svg = plate ? plate.querySelector("svg") : null;
+
+      if (!plate || !stepper || !toolbar || !svg) return;
+
+      var buttons = Array.prototype.slice.call(toolbar.querySelectorAll("button[data-step]"));
+      if (!buttons.length) return;
+
+      var edges = Array.prototype.slice.call(svg.querySelectorAll("[data-arch-step]"));
+      var nodes = Array.prototype.slice.call(svg.querySelectorAll("[data-arch-node]"));
+      var buttonByStep = Object.create(null);
+
+      buttons.forEach(function (btn) {
+         buttonByStep[btn.getAttribute("data-step")] = btn;
+      });
+
+      var pinnedStep = "all";
+      var hasNativeFocusGroup = "focusGroup" in HTMLElement.prototype;
+
+      function renderStep(stepKey) {
+         var key = buttonByStep[stepKey] ? stepKey : "all";
+         var activeButton = buttonByStep[key];
+
+         if (key === "all") {
+            plate.removeAttribute("data-step-active");
+            edges.forEach(function (edge) {
+               edge.classList.remove("is-active");
+            });
+            nodes.forEach(function (node) {
+               node.classList.remove("is-active");
+            });
+         } else {
+            var activeNodeSet = Object.create(null);
+            plate.setAttribute("data-step-active", "true");
+
+            edges.forEach(function (edge) {
+               var match = edge.getAttribute("data-arch-step") === key;
+               edge.classList.toggle("is-active", match);
+               if (match) {
+                  var nodeList = (edge.getAttribute("data-nodes") || "").trim().split(/\s+/);
+                  nodeList.forEach(function (name) {
+                     if (name) activeNodeSet[name] = true;
+                  });
+               }
+            });
+
+            nodes.forEach(function (node) {
+               var name = node.getAttribute("data-arch-node");
+               node.classList.toggle("is-active", Boolean(activeNodeSet[name]));
+            });
+         }
+
+         if (captionEl && activeButton) {
+            var text = activeButton.getAttribute("data-step-caption");
+            if (text) captionEl.textContent = text;
+         }
+      }
+
+      function syncRovingTabindex(targetBtn) {
+         if (hasNativeFocusGroup) return;
+         buttons.forEach(function (btn) {
+            btn.tabIndex = btn === targetBtn ? 0 : -1;
+         });
+      }
+
+      function pinStep(stepKey) {
+         var key = buttonByStep[stepKey] ? stepKey : "all";
+         pinnedStep = key;
+
+         buttons.forEach(function (btn) {
+            btn.setAttribute("aria-pressed", btn.getAttribute("data-step") === key ? "true" : "false");
+         });
+
+         syncRovingTabindex(buttonByStep[key]);
+         renderStep(key);
+      }
+
+      if (!hasNativeFocusGroup) {
+         buttons.forEach(function (btn, idx) {
+            btn.tabIndex = idx === 0 ? 0 : -1;
+         });
+      }
+
+      buttons.forEach(function (btn) {
+         var stepKey = btn.getAttribute("data-step");
+
+         btn.addEventListener("mouseenter", function () {
+            renderStep(stepKey);
+         });
+
+         btn.addEventListener("click", function () {
+            pinStep(stepKey);
+         });
+      });
+
+      toolbar.addEventListener("mouseleave", function () {
+         renderStep(pinnedStep);
+      });
+
+      toolbar.addEventListener("focusin", function (event) {
+         var btn = event.target.closest ? event.target.closest("button[data-step]") : null;
+         if (!btn || buttons.indexOf(btn) === -1) return;
+         pinStep(btn.getAttribute("data-step"));
+      });
+
+      toolbar.addEventListener("keydown", function (event) {
+         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+         if (event.key === "Escape") {
+            if (pinnedStep !== "all" && buttonByStep.all) {
+               event.preventDefault();
+               pinStep("all");
+               buttonByStep.all.focus();
+            }
+            return;
+         }
+
+         if (hasNativeFocusGroup) return;
+
+         var currentBtn = event.target.closest ? event.target.closest("button[data-step]") : null;
+         var currentIdx = buttons.indexOf(currentBtn);
+         if (currentIdx === -1) return;
+
+         var rtl = window.getComputedStyle(toolbar).direction === "rtl";
+         var nextIdx = -1;
+
+         if (event.key === "ArrowRight") {
+            nextIdx = (currentIdx + (rtl ? -1 : 1) + buttons.length) % buttons.length;
+         } else if (event.key === "ArrowLeft") {
+            nextIdx = (currentIdx + (rtl ? 1 : -1) + buttons.length) % buttons.length;
+         } else if (event.key === "Home") {
+            nextIdx = 0;
+         } else if (event.key === "End") {
+            nextIdx = buttons.length - 1;
+         }
+
+         if (nextIdx !== -1) {
+            event.preventDefault();
+            syncRovingTabindex(buttons[nextIdx]);
+            buttons[nextIdx].focus();
+         }
+      });
+
+      stepper.hidden = false;
+      pinStep("all");
+   });
+
    /* ---- Figure lightbox ---------------------------------------------- */
    var dialog = document.getElementById("lightbox");
 
