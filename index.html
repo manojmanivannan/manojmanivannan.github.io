@@ -613,7 +613,12 @@
 
             <div class="section__body">
                <p class="contact__lede">The fastest route is email. I read everything and answer most things.</p>
-               <p class="contact__mail"><a href="mailto:manojm18@live.in">manojm18@live.in</a></p>
+               <div class="contact__mail-row">
+                  <p class="contact__mail"><a id="contact-email" href="mailto:manojm18@live.in">manojm18@live.in</a></p>
+                  <button class="contact__copy" type="button" command="--copy" commandfor="contact-email"
+                     data-copy-label="Copy" data-copied-label="Copied" data-copy-error-label="Copy failed">Copy</button>
+                  <span class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-copy-status></span>
+               </div>
                <ul class="links">
                   <li><a href="https://www.linkedin.com/in/manojmanivannan/" target="_blank"
                         rel="noopener noreferrer">LinkedIn</a></li>
@@ -622,12 +627,13 @@
                   <li><a href="tel:+447341230742">+44 7341 230742</a></li>
                </ul>
 
-               <form class="form" action="https://formspree.io/f/myylbbng" method="POST">
-                  <p class="form__title">Or send a note</p>
+               <form class="form" action="https://formspree.io/f/myylbbng" method="POST" data-contact-form
+                  aria-labelledby="contact-form-title">
+                  <p class="form__title" id="contact-form-title">Or send a note</p>
                   <div class="field">
                      <label for="email">Your email</label>
-                     <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"
-                        required>
+                     <input id="email" name="email" type="email" autocomplete="email" autocorrect="off"
+                        autocapitalize="none" spellcheck="false" placeholder="you@example.com" required>
                   </div>
                   <div class="field">
                      <label for="message">Message</label>
@@ -635,6 +641,7 @@
                         required></textarea>
                   </div>
                   <button class="button" type="submit">Send message</button>
+                  <p class="form__status" role="status" aria-live="polite" aria-atomic="true" data-form-status></p>
                </form>
             </div>
          </div>
