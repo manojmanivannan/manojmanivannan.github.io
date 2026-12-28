@@ -1,5 +1,8 @@
 theme: jekyll-theme-cayman
 exclude:
+  - AGENTS.md
+  - docs
+  - issues
   - tests
   - node_modules
   - package.json
