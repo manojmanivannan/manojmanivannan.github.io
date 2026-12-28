@@ -79,45 +79,234 @@
    var dialog = document.getElementById("lightbox");
 
    if (dialog && typeof dialog.showModal === "function") {
-      var dialogImage = document.getElementById("lightbox-img");
+      var dialogStage = document.getElementById("lightbox-stage");
       var dialogCaption = document.getElementById("lightbox-cap");
+      var dialogCounter = document.getElementById("lightbox-counter");
+      var dialogStatus = document.getElementById("lightbox-status");
+      var prevButton = dialog.querySelector("[data-lightbox-prev]");
+      var nextButton = dialog.querySelector("[data-lightbox-next]");
       var closeButton = dialog.querySelector(".lightbox__close");
-      var plateButtons = document.querySelectorAll(".plate__button");
 
-      Array.prototype.forEach.call(plateButtons, function (button) {
-         button.addEventListener("click", function () {
-            var image = button.querySelector("img");
-            if (!image) return;
+      var activePlates = [];
+      var activeIndex = -1;
+      var openingTrigger = null;
+      var svgCloneSeq = 0;
 
-            dialogImage.src = image.currentSrc || image.src;
-            dialogImage.alt = image.alt;
-            dialogCaption.textContent = button.getAttribute("data-caption") || "";
-            dialog.showModal();
-            dialog.focus();
-            document.documentElement.style.overflow = "hidden";
+      function discoverPlates() {
+         return Array.prototype.slice
+            .call(document.querySelectorAll(".plate__button"))
+            .filter(function (button) {
+               return Boolean(button.querySelector("img, svg"));
+            });
+      }
+
+      function plateCaption(button) {
+         var caption = button.getAttribute("data-caption");
+         if (caption) return caption;
+         var img = button.querySelector("img");
+         if (img && img.alt) return img.alt;
+         var svgTitle = button.querySelector("svg title");
+         if (svgTitle && svgTitle.textContent) return svgTitle.textContent.trim();
+         return button.getAttribute("aria-label") || "";
+      }
+
+      function clonePlateSvg(sourceSvg, caption) {
+         svgCloneSeq += 1;
+         var prefix = "lb-svg-" + svgCloneSeq + "-";
+         var clone = sourceSvg.cloneNode(true);
+         var nodes = [clone].concat(Array.prototype.slice.call(clone.querySelectorAll("*")));
+         var idMap = Object.create(null);
+
+         nodes.forEach(function (node) {
+            if (node.id) {
+               var nextId = prefix + node.id;
+               idMap[node.id] = nextId;
+               node.id = nextId;
+            }
+            if (node.hasAttribute("tabindex")) {
+               node.removeAttribute("tabindex");
+            }
          });
-      });
+
+         nodes.forEach(function (node) {
+            Array.prototype.slice.call(node.attributes).forEach(function (attr) {
+               var name = attr.name;
+               var value = attr.value;
+
+               if (name === "aria-labelledby" || name === "aria-describedby") {
+                  var mapped = value
+                     .trim()
+                     .split(/\s+/)
+                     .map(function (token) {
+                        return idMap[token] || token;
+                     })
+                     .join(" ");
+                  if (mapped !== value) node.setAttribute(name, mapped);
+               } else if ((name === "href" || name === "xlink:href") && value.charAt(0) === "#") {
+                  var refId = value.slice(1);
+                  if (idMap[refId]) {
+                     node.setAttribute(name, "#" + idMap[refId]);
+                  }
+               } else if (value.indexOf("url(#") !== -1 || value.indexOf('url("#') !== -1 || value.indexOf("url('#") !== -1) {
+                  var rewritten = value.replace(/url\(\s*(['"]?)#([^)'"]+)\1\s*\)/g, function (match, quote, refId) {
+                     return idMap[refId] ? "url(#" + idMap[refId] + ")" : match;
+                  });
+                  if (rewritten !== value) node.setAttribute(name, rewritten);
+               }
+            });
+         });
+
+         if (!clone.hasAttribute("viewBox")) {
+            var attrW = parseFloat(sourceSvg.getAttribute("width"));
+            var attrH = parseFloat(sourceSvg.getAttribute("height"));
+            if (attrW > 0 && attrH > 0) {
+               clone.setAttribute("viewBox", "0 0 " + attrW + " " + attrH);
+            } else {
+               var rect = sourceSvg.getBoundingClientRect();
+               if (rect.width > 0 && rect.height > 0) {
+                  clone.setAttribute("viewBox", "0 0 " + rect.width + " " + rect.height);
+               }
+            }
+         }
+
+         clone.removeAttribute("width");
+         clone.removeAttribute("height");
+         if (!clone.hasAttribute("preserveAspectRatio")) {
+            clone.setAttribute("preserveAspectRatio", "xMidYMid meet");
+         }
+         if (!clone.hasAttribute("aria-label") && !clone.hasAttribute("aria-labelledby") && caption) {
+            clone.setAttribute("role", "img");
+            clone.setAttribute("aria-label", caption);
+         }
+
+         return clone;
+      }
+
+      function renderPlate(index) {
+         if (!activePlates.length) return;
+         activeIndex = ((index % activePlates.length) + activePlates.length) % activePlates.length;
+         var button = activePlates[activeIndex];
+         var caption = plateCaption(button);
+
+         dialogStage.textContent = "";
+
+         var sourceSvg = button.querySelector("svg");
+         var image = button.querySelector("img");
+         if (sourceSvg) {
+            dialogStage.appendChild(clonePlateSvg(sourceSvg, caption));
+         } else if (image) {
+            var modalImg = document.createElement("img");
+            modalImg.src = image.currentSrc || image.getAttribute("src") || image.src;
+            modalImg.alt = image.getAttribute("alt") || "";
+            dialogStage.appendChild(modalImg);
+         }
+
+         dialogCaption.textContent = caption;
+         dialogCaption.hidden = !caption;
+         dialogCounter.textContent = (activeIndex + 1) + " / " + activePlates.length;
+         if (dialogStatus) {
+            dialogStatus.textContent =
+               "Figure " + (activeIndex + 1) + " of " + activePlates.length +
+               (caption ? ": " + caption : "");
+         }
+
+         var multiple = activePlates.length > 1;
+         if (prevButton) prevButton.disabled = !multiple;
+         if (nextButton) nextButton.disabled = !multiple;
+      }
+
+      function openPlate(button) {
+         activePlates = discoverPlates();
+         var idx = activePlates.indexOf(button);
+         if (idx === -1) return;
+
+         openingTrigger = button;
+         renderPlate(idx);
+         dialog.showModal();
+         document.documentElement.style.overflow = "hidden";
+      }
+
+      function stepPlate(delta) {
+         if (activePlates.length < 2) return;
+         renderPlate(activeIndex + delta);
+      }
 
       function closeDialog() {
-         dialog.close();
+         if (dialog.open) {
+            dialog.close();
+         }
       }
+
+      document.addEventListener("click", function (event) {
+         var button = event.target.closest ? event.target.closest(".plate__button") : null;
+         if (!button || dialog.open) return;
+         openPlate(button);
+      });
+
+      if (prevButton) {
+         prevButton.addEventListener("click", function () {
+            stepPlate(-1);
+         });
+      }
+
+      if (nextButton) {
+         nextButton.addEventListener("click", function () {
+            stepPlate(1);
+         });
+      }
+
+      dialog.addEventListener("keydown", function (event) {
+         if (!dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+            return;
+         }
+         if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            stepPlate(-1);
+         } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            stepPlate(1);
+         }
+      });
 
       closeButton.addEventListener("click", closeDialog);
 
-      dialog.addEventListener("click", function (event) {
-         var box = dialog.getBoundingClientRect();
-         var outside =
-            event.clientX < box.left ||
-            event.clientX > box.right ||
-            event.clientY < box.top ||
-            event.clientY > box.bottom;
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+         var pressedOutside = false;
 
-         if (outside) closeDialog();
-      });
+         function isOutsideDialog(event) {
+            var box = dialog.getBoundingClientRect();
+            return (
+               event.clientX < box.left ||
+               event.clientX > box.right ||
+               event.clientY < box.top ||
+               event.clientY > box.bottom
+            );
+         }
+
+         dialog.addEventListener("pointerdown", function (event) {
+            pressedOutside = isOutsideDialog(event);
+         });
+
+         dialog.addEventListener("pointerup", function (event) {
+            if (pressedOutside && isOutsideDialog(event)) {
+               closeDialog();
+            }
+            pressedOutside = false;
+         });
+      }
 
       dialog.addEventListener("close", function () {
          document.documentElement.style.overflow = "";
-         dialogImage.removeAttribute("src");
+         dialogStage.textContent = "";
+         dialogCaption.textContent = "";
+         dialogCounter.textContent = "";
+         if (dialogStatus) dialogStatus.textContent = "";
+         activePlates = [];
+         activeIndex = -1;
+         if (openingTrigger && openingTrigger.isConnected) {
+            openingTrigger.focus();
+         }
+         openingTrigger = null;
       });
    }
 

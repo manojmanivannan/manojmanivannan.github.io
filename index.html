@@ -510,10 +510,18 @@
       </div>
    </footer>
 
-   <dialog class="lightbox" id="lightbox" tabindex="-1" aria-label="Enlarged figure">
-      <button class="lightbox__close" type="button" aria-label="Close enlarged figure">Close</button>
-      <img id="lightbox-img" alt="">
+   <dialog class="lightbox" id="lightbox" closedby="any" aria-label="Enlarged figure">
+      <div class="lightbox__bar">
+         <p class="lightbox__counter" id="lightbox-counter"></p>
+         <div class="lightbox__actions">
+            <button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Previous figure">Previous</button>
+            <button class="lightbox__btn" type="button" data-lightbox-next aria-label="Next figure">Next</button>
+            <button class="lightbox__close" type="button" aria-label="Close enlarged figure">Close</button>
+         </div>
+      </div>
+      <div class="lightbox__stage" id="lightbox-stage"></div>
       <p class="lightbox__cap" id="lightbox-cap"></p>
+      <p class="sr-only" id="lightbox-status" role="status" aria-live="polite" aria-atomic="true"></p>
    </dialog>
 </body>
 
