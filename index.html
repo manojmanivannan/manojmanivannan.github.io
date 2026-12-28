@@ -95,15 +95,15 @@
                <svg class="trace__svg" viewBox="-64 56 1088 228" role="img" aria-labelledby="trace-title trace-desc"
                   preserveAspectRatio="xMidYMid meet">
                   <title id="trace-title">Career trace, 2014 to 2026</title>
-                  <desc id="trace-desc">A timing diagram with two lanes. A dotted study line runs from 2014 to
-                     2018: a master's degree at Politecnico di Milano, then a research assistantship at Data Optima
-                     Lab from 2016. A solid line carries the paid work from 2018, stepping into the telecom industry
-                     with a data analyst role at Empirix, then scrum master in 2020. Infovista
-                     completed its acquisition of Empirix on 21 April 2021; the role continued at Infovista as data
-                     analyst engineer and tech lead. Next came AI/ML engineer at Infovista in 2023, then research and
-                     innovation lead engineer in 2026, the current position. A short dashed line at the foot marks
-                     volunteering: digital support appointments at Frimley Green Library, from 2025 to the
-                     present.</desc>
+                  <desc id="trace-desc">A timing diagram with three line textures: dotted for study, solid for
+                     paid work, and dashed for service. A dotted study line runs from 2014 to 2018: an MSc in Energy
+                     Engineering at Politecnico di Milano from 2014, then a research assistantship at Data Optima Lab
+                     from 2016. A solid line carries paid work from 2018, stepping into the telecom industry as a data
+                     analyst at Empirix, then scrum master in 2020. Infovista completed its acquisition of Empirix on
+                     21 April 2021; the role continued at Infovista as data analyst engineer and tech lead. Next came
+                     AI/ML engineer at Infovista in 2023, then research and innovation lead engineer in 2026, the
+                     current position marked in oxide red. A short dashed service line at the foot marks volunteering
+                     as a digital support volunteer at Frimley Green Library, from 2025 to the present.</desc>
 
                   <g class="trace__axis" aria-hidden="true">
                      <path class="trace__line" pathLength="1" d="M24 250 H936" />
@@ -194,16 +194,87 @@
                      <circle cx="936" cy="104" r="3.5" class="trace__now" />
                   </g>
                </svg>
-               <ol class="trace__list">
-                  <li><span>2014</span>MSc Energy Engineering, Politecnico di Milano</li>
-                  <li><span>2016</span>Research assistant, Data Optima Lab</li>
-                  <li><span>2018</span>Data analyst, Empirix</li>
-                  <li><span>2020</span>Scrum master</li>
-                  <li><span>2021</span>Tech lead, Infovista</li>
-                  <li><span>2023</span>AI/ML engineer, Infovista</li>
-                  <li><span>2025</span>Digital support volunteer, Frimley Green Library</li>
-                  <li><span>2026</span>Research &amp; innovation lead engineer</li>
+               <ol class="trace__list" role="list" aria-label="Career milestones, 2014 to 2026">
+                  <li class="trace__item trace__item--study" data-lane="study">
+                     <a class="trace__link" href="#education-polimi">
+                        <span class="trace__year">2014</span>
+                        <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
+                        <span class="trace__text">MSc Energy Engineering, Politecnico di Milano</span>
+                     </a>
+                  </li>
+                  <li class="trace__item trace__item--study" data-lane="study">
+                     <a class="trace__link" href="#work-data-optima-lab">
+                        <span class="trace__year">2016</span>
+                        <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
+                        <span class="trace__text">Research assistant, Data Optima Lab</span>
+                     </a>
+                  </li>
+                  <li class="trace__item trace__item--work" data-lane="work">
+                     <a class="trace__link" href="#work-empirix-infovista">
+                        <span class="trace__year">2018</span>
+                        <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
+                        <span class="trace__text">Data analyst, Empirix</span>
+                     </a>
+                  </li>
+                  <li class="trace__item trace__item--work" data-lane="work">
+                     <a class="trace__link" href="#work-empirix-infovista">
+                        <span class="trace__year">2020</span>
+                        <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
+                        <span class="trace__text">Scrum master</span>
+                     </a>
+                  </li>
+                  <li class="trace__item trace__item--work" data-lane="work">
+                     <a class="trace__link" href="#work-empirix-infovista">
+                        <span class="trace__year">2021</span>
+                        <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
+                        <span class="trace__text">Tech lead, Infovista</span>
+                     </a>
+                  </li>
+                  <li class="trace__item trace__item--work" data-lane="work">
+                     <a class="trace__link" href="#work-infovista-aiml">
+                        <span class="trace__year">2023</span>
+                        <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
+                        <span class="trace__text">AI/ML engineer, Infovista</span>
+                     </a>
+                  </li>
+                  <li class="trace__item trace__item--service" data-lane="service">
+                     <a class="trace__link" href="#service-frimley-library">
+                        <span class="trace__year">2025</span>
+                        <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
+                        <span class="trace__text">Digital support volunteer, Frimley Green Library</span>
+                     </a>
+                  </li>
+                  <li class="trace__item trace__item--work trace__item--present" data-lane="work">
+                     <a class="trace__link" href="#work-infovista-lead">
+                        <span class="trace__year">2026</span>
+                        <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
+                        <span class="trace__text">Research &amp; innovation lead engineer</span>
+                     </a>
+                  </li>
                </ol>
+               <ul class="trace__legend" role="list" aria-label="Career trace lane legend">
+                  <li class="trace__legend-item">
+                     <svg class="trace__swatch" viewBox="0 0 28 8" width="28" height="8" aria-hidden="true"
+                        focusable="false">
+                        <path class="trace__swatch-study" d="M2 4 H26" />
+                     </svg>
+                     <span>Study</span>
+                  </li>
+                  <li class="trace__legend-item">
+                     <svg class="trace__swatch" viewBox="0 0 28 8" width="28" height="8" aria-hidden="true"
+                        focusable="false">
+                        <path class="trace__swatch-work" d="M2 4 H26" />
+                     </svg>
+                     <span>Paid work</span>
+                  </li>
+                  <li class="trace__legend-item">
+                     <svg class="trace__swatch" viewBox="0 0 28 8" width="28" height="8" aria-hidden="true"
+                        focusable="false">
+                        <path class="trace__swatch-service" d="M2 4 H26" />
+                     </svg>
+                     <span>Service</span>
+                  </li>
+               </ul>
                <figcaption class="trace__cap">Career trace, 2014–2026.</figcaption>
             </figure>
          </div>
