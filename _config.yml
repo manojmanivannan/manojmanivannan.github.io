@@ -1,1 +1,13 @@
 theme: jekyll-theme-cayman
+exclude:
+  - AGENTS.md
+  - docs
+  - issues
+  - tests
+  - node_modules
+  - package.json
+  - package-lock.json
+  - playwright.config.mjs
+  - playwright-report
+  - test-results
+  - blob-report
