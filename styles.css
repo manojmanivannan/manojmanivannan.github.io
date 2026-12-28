@@ -32,6 +32,7 @@
    --gutter: clamp(20px, 4vw, 64px);
    --measure: 60ch;
    --masthead: 56px;
+   --scroll-offset: calc(var(--masthead) + 24px);
 }
 
 :root[data-theme="light"] {
@@ -53,6 +54,18 @@
 
 html {
    -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+   html {
+      scroll-behavior: smooth;
+   }
+}
+
+#main,
+.section[id],
+.role[id] {
+   scroll-margin-top: var(--scroll-offset);
 }
 
 body {
@@ -458,7 +471,7 @@ b {
 
 .section__head {
    position: sticky;
-   top: calc(var(--masthead) + 24px);
+   top: var(--scroll-offset);
    align-self: start;
 }
 
@@ -1018,12 +1031,12 @@ b {
 }
 
 @media (max-width: 640px) {
-   .masthead__hide-sm {
-      display: none;
+   :root {
+      --masthead: 52px;
    }
 
-   .masthead__inner {
-      min-height: 52px;
+   .masthead__hide-sm {
+      display: none;
    }
 
    /* The theme label gives up its fixed width to keep the bar on one line. */

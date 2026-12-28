@@ -1,0 +1,12 @@
+{
+  "name": "manojmanivannan-portfolio-tests",
+  "private": true,
+  "description": "Dev-only Playwright verification harness for the static portfolio site.",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}
