@@ -407,26 +407,49 @@ test.describe("Interactive Career Trace milestones", () => {
       await page.goto("/");
       await page.evaluate(() => document.fonts.ready);
 
-      // Immediately settled without draw-in animation
-      const settled = await page.locator("#trace").evaluate((fig) => {
-         const elements = Array.from(
-            fig.querySelectorAll(
-               ".trace__fade, .trace__leaders, .trace__node, .trace__label, .trace__note, .trace__present"
-            )
-         );
-         const lines = Array.from(fig.querySelectorAll(".trace__line"));
+      // Immediately settled without draw-in animation (observable visual state: all nodes, labels, and base paths visible at opacity 1)
+      const settled = await page.locator("#trace .trace__svg").evaluate((svg) => {
+         function effectiveOpacity(el) {
+            let opacity = 1;
+            for (let cur = el; cur && cur !== svg; cur = cur.parentElement) {
+               opacity *= Number(window.getComputedStyle(cur).opacity);
+            }
+            return opacity;
+         }
+
+         const milestoneNodes = Array.from(svg.querySelectorAll("a[data-milestone]"));
+         const labels = Array.from(svg.querySelectorAll("text"));
+         const basePaths = Array.from(svg.querySelectorAll("path:not([data-segment])"));
          return {
-            armed: fig.classList.contains("trace--armed"),
-            allOpaque: elements.every((el) => Number(window.getComputedStyle(el).opacity) === 1),
-            allDrawn: lines.every((el) => parseFloat(window.getComputedStyle(el).strokeDashoffset) === 0),
+            milestoneCount: milestoneNodes.length,
+            allMilestonesOpaque: milestoneNodes.every((node) => {
+               const visibleCircles = Array.from(node.querySelectorAll("circle")).filter((c) => {
+                  const cs = window.getComputedStyle(c);
+                  const hasVisiblePaint =
+                     (cs.fill !== "none" && cs.fill !== "rgba(0, 0, 0, 0)") || cs.stroke !== "none";
+                  return hasVisiblePaint && cs.pointerEvents !== "none";
+               });
+               return (
+                  visibleCircles.length > 0 &&
+                  visibleCircles.every((c) => effectiveOpacity(c) === 1)
+               );
+            }),
+            allLabelsOpaque: labels.length >= 16 && labels.every((el) => effectiveOpacity(el) === 1),
+            allBasePathsDrawn:
+               basePaths.length > 0 &&
+               basePaths.every((el) => {
+                  const cs = window.getComputedStyle(el);
+                  return effectiveOpacity(el) === 1 && parseFloat(cs.strokeDashoffset) === 0;
+               }),
             scrollBehavior: window.getComputedStyle(document.documentElement).scrollBehavior,
          };
       });
 
       expect(settled).toEqual({
-         armed: false,
-         allOpaque: true,
-         allDrawn: true,
+         milestoneCount: EXPECTED_MILESTONES.length,
+         allMilestonesOpaque: true,
+         allLabelsOpaque: true,
+         allBasePathsDrawn: true,
          scrollBehavior: "auto",
       });
 
@@ -466,16 +489,72 @@ test.describe("Interactive Career Trace milestones", () => {
    });
 });
 
+test.describe("Mobile Career Trace hover readout & single source of truth", () => {
+   test.use({ viewport: { width: 375, height: 812 } });
+
+   test("hovering mobile vertical trace milestones updates the polite readout from canonical milestone metadata and clears on leave", async ({
+      page,
+   }) => {
+      await page.emulateMedia({ colorScheme: "light" });
+      await page.goto("/");
+
+      const list = page.locator("#trace .trace__list");
+      const readout = page.locator('#trace [aria-live="polite"]');
+      await expect(list).toBeVisible();
+      await expect(readout).toBeVisible();
+      const idleText = (await readout.textContent())?.trim() || "";
+      expect(idleText).not.toBe("");
+
+      // Mobile links do not duplicate canonical data-span/data-summary/data-target metadata
+      const duplicateAttrCount = await list.locator("a[data-span], a[data-summary], a[data-target]").count();
+      expect(duplicateAttrCount).toBe(0);
+
+      const sequence = [EXPECTED_MILESTONES[0], EXPECTED_MILESTONES[5], EXPECTED_MILESTONES[6]];
+      let previousSpan = null;
+
+      for (const milestone of sequence) {
+         const canonical = page.locator(`#trace .trace__svg a[data-milestone="${milestone.year}"]`);
+         const expectedSummary = (await canonical.getAttribute("data-summary")) || "";
+         const mobileLink = list.locator(`a[data-milestone="${milestone.year}"]`);
+
+         await mobileLink.hover();
+         await expect(readout).toContainText(milestone.span);
+         await expect(readout).toContainText(expectedSummary);
+         if (previousSpan && previousSpan !== milestone.span) {
+            await expect(readout).not.toContainText(previousSpan);
+         }
+         previousSpan = milestone.span;
+      }
+
+      // Leaving mobile trace list restores idle readout cleanly
+      await page.locator("#hero-name").hover();
+      await expect(readout).toHaveText(idleText);
+   });
+});
+
 test.describe("Interactive Career Trace progressive enhancement (no JS)", () => {
    test.use({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
 
-   test("SVG milestone links navigate cleanly below sticky masthead without JavaScript", async ({ page }) => {
+   test("SVG milestone links navigate cleanly below sticky masthead and hide JS-only readout without JavaScript", async ({
+      page,
+   }) => {
       await page.goto("/");
       await page.evaluate(() => document.fonts.ready);
+
+      await expect(page.locator('#trace [aria-live="polite"]')).toBeHidden();
 
       const milestone = page.locator('#trace .trace__svg a[href="#education-polimi"]');
       await expect(milestone).toBeVisible();
       await milestone.click();
       await expectAnchorClearsMasthead(page, "#education-polimi", "h3");
+
+      // Mobile vertical trace anchors also stay visible & usable while readout remains hidden
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      await expect(page.locator('#trace [aria-live="polite"]')).toBeHidden();
+      const mobileLink = page.locator('#trace .trace__list a[href="#service-frimley-library"]');
+      await expect(mobileLink).toBeVisible();
+      await mobileLink.click();
+      await expectAnchorClearsMasthead(page, "#service-frimley-library", "h3");
    });
 });

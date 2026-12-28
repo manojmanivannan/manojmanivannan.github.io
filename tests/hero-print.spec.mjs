@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { contrastRatio } from "./helpers.mjs";
 
 test.describe("Hero proof ledger", () => {
    test("surfaces 4 quantified career anchors near the fold while preserving asymmetric hero balance", async ({
@@ -60,12 +61,17 @@ test.describe("Hero proof ledger", () => {
 test.describe("Hero proof ledger without JavaScript", () => {
    test.use({ javaScriptEnabled: false, viewport: { width: 1280, height: 720 } });
 
-   test("remains visible and readable with JavaScript disabled", async ({ page }) => {
+   test("remains visible and readable while hiding JS-only print control with JavaScript disabled", async ({
+      page,
+   }) => {
       await page.goto("/");
 
       const proof = page.locator("section.hero [data-proof-ledger]");
       await expect(proof).toBeVisible();
       await expect(proof.locator("dt")).toHaveCount(4);
+
+      await expect(page.locator(".docmeta__actions")).toBeHidden();
+      await expect(page.locator("[data-print-trigger]")).toBeHidden();
    });
 });
 
@@ -113,30 +119,6 @@ test.describe("Print / Save CV trigger", () => {
       expect(await page.evaluate(() => window.__printCalls)).toBe(3);
    });
 });
-
-function parseRgb(rgbString) {
-   const match = rgbString.match(/rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)/);
-   if (!match) {
-      throw new Error(`Unable to parse RGB color: ${rgbString}`);
-   }
-   return [Number(match[1]), Number(match[2]), Number(match[3])];
-}
-
-function relativeLuminance([r, g, b]) {
-   const linear = [r, g, b].map((channel) => {
-      const s = channel / 255;
-      return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-   });
-   return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
-}
-
-function contrastRatio(fgRgb, bgRgb) {
-   const l1 = relativeLuminance(parseRgb(fgRgb));
-   const l2 = relativeLuminance(parseRgb(bgRgb));
-   const lighter = Math.max(l1, l2);
-   const darker = Math.min(l1, l2);
-   return (lighter + 0.05) / (darker + 0.05);
-}
 
 test.describe("Hero theme adaptation & WCAG AA contrast", () => {
    test("proof ledger and Print / Save CV adapt across Auto, Light, and Dark with WCAG AA contrast", async ({

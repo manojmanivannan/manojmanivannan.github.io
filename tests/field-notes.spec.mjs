@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { contrastRatio } from "./helpers.mjs";
 
 test.describe("Architecture Field Notes — Zero-JS native disclosure", () => {
    test.use({ javaScriptEnabled: false });
@@ -135,30 +136,6 @@ test.describe("Architecture Field Notes — Keyboard, semantics & editorial styl
       expect(layoutMetrics.indicatorBox.height).toBeGreaterThanOrEqual(10);
    });
 });
-
-function parseRgb(rgbString) {
-   const match = rgbString.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-   if (!match) {
-      throw new Error(`Unexpected RGB color: ${rgbString}`);
-   }
-   return [Number(match[1]), Number(match[2]), Number(match[3])];
-}
-
-function relativeLuminance([r, g, b]) {
-   const linear = [r, g, b].map((channel) => {
-      const s = channel / 255;
-      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-   });
-   return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
-}
-
-function contrastRatio(fgRgb, bgRgb) {
-   const l1 = relativeLuminance(parseRgb(fgRgb));
-   const l2 = relativeLuminance(parseRgb(bgRgb));
-   const lighter = Math.max(l1, l2);
-   const darker = Math.min(l1, l2);
-   return (lighter + 0.05) / (darker + 0.05);
-}
 
 test.describe("Architecture Field Notes — Light & Dark themes and WCAG AA contrast", () => {
    for (const theme of [

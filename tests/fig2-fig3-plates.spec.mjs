@@ -1,26 +1,5 @@
 import { expect, test } from "@playwright/test";
-
-function parseRgb(rgbString) {
-   const match = rgbString.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-   if (!match) {
-      throw new Error(`Unable to parse RGB color: ${rgbString}`);
-   }
-   return [Number(match[1]), Number(match[2]), Number(match[3])];
-}
-
-function relativeLuminance([r, g, b]) {
-   const channel = (v) => {
-      const s = v / 255;
-      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-   };
-   return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-}
-
-function contrastRatio(fgRgb, bgRgb) {
-   const l1 = relativeLuminance(parseRgb(fgRgb));
-   const l2 = relativeLuminance(parseRgb(bgRgb));
-   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-}
+import { contrastRatio } from "./helpers.mjs";
 
 test.describe("Fig. 2 — MDPI HVAC forecasting plate", () => {
    test("mounts both published MDPI charts harmoniously with equal-height frames and an outcome-led caption", async ({
@@ -252,6 +231,7 @@ test.describe("Fig. 2 & Fig. 3 — Light/Dark themes, Lightbox, Print, and Zero-
             const fig3 = document.querySelectorAll("#figures figure.figure")[2];
             const fig2PlateBg = getComputedStyle(fig2.querySelector(".plate")).backgroundColor;
             const fig2Sheet = fig2.querySelector(".plate__sheet");
+            const fig2SheetBg = getComputedStyle(fig2Sheet).backgroundColor;
             const fig2SheetFilter = getComputedStyle(fig2Sheet).filter;
             const fig2ImgFilter = getComputedStyle(fig2Sheet.querySelector("img")).filter;
             const fig2LabelColor = getComputedStyle(fig2.querySelector(".plate__label")).color;
@@ -262,11 +242,28 @@ test.describe("Fig. 2 & Fig. 3 — Light/Dark themes, Lightbox, Print, and Zero-
             const titleFill = getComputedStyle(svg.querySelector(".sig-plate__title")).fill;
             const subFill = getComputedStyle(svg.querySelector(".sig-plate__sub")).fill;
             const metaFill = getComputedStyle(svg.querySelector(".sig-plate__meta")).fill;
-            const signalFill = getComputedStyle(svg.querySelector(".sig-plate__signal-label")).fill;
+            const eyebrowFill = getComputedStyle(svg.querySelector(".sig-plate__eyebrow")).fill;
             const legendFill = getComputedStyle(svg.querySelector(".sig-plate__legend")).fill;
+            const signalEdge = svg.querySelector("path.sig-plate__edge--signal");
+            const signalStroke = signalEdge ? getComputedStyle(signalEdge).stroke : "";
+
+            // Audit rendered elements outside <defs> for --signal scarcity
+            const renderedEls = Array.from(svg.querySelectorAll("*")).filter(
+               (el) => !el.closest("defs") && el.tagName.toLowerCase() !== "title" && el.tagName.toLowerCase() !== "desc"
+            );
+            const renderedPaints = renderedEls.map((el) => {
+               const cs = getComputedStyle(el);
+               return {
+                  tag: el.tagName.toLowerCase(),
+                  cls: el.getAttribute("class") || "",
+                  fill: cs.fill,
+                  stroke: cs.stroke,
+               };
+            });
 
             return {
                fig2PlateBg,
+               fig2SheetBg,
                fig2SheetFilter,
                fig2ImgFilter,
                fig2LabelColor,
@@ -275,18 +272,23 @@ test.describe("Fig. 2 & Fig. 3 — Light/Dark themes, Lightbox, Print, and Zero-
                titleFill,
                subFill,
                metaFill,
-               signalFill,
+               eyebrowFill,
                legendFill,
+               signalStroke,
+               renderedPaints,
             };
          });
 
          expect(styles.fig2PlateBg, `${label}: Fig. 2 plate surface`).toBe(expectedLift);
+         expect(styles.fig2SheetBg, `${label}: Fig. 2 sheet derives strictly from --paper-lift`).toBe(
+            expectedLift
+         );
+         expect(styles.fig2SheetFilter, `${label}: Fig. 2 sheet itself is not filtered`).toBe("none");
          if (isDark) {
-            expect(styles.fig2SheetFilter, `${label}: Fig. 2 dark sheet dim filter`).toMatch(/brightness/);
+            expect(styles.fig2ImgFilter, `${label}: Fig. 2 dark raster chart dim filter`).toMatch(/brightness/);
          } else {
-            expect(styles.fig2SheetFilter, `${label}: Fig. 2 light sheet has no dim filter`).toBe("none");
+            expect(styles.fig2ImgFilter, `${label}: Fig. 2 light raster chart has no dim filter`).toBe("none");
          }
-         expect(styles.fig2ImgFilter, `${label}: Fig. 2 img is not double-filtered`).toBe("none");
          expect(
             contrastRatio(styles.fig2LabelColor, styles.fig2PlateBg),
             `${label}: Fig. 2 sub-label contrast >= 4.5`
@@ -294,7 +296,29 @@ test.describe("Fig. 2 & Fig. 3 — Light/Dark themes, Lightbox, Print, and Zero-
 
          expect(styles.svgBgFill, `${label}: Fig. 3 SVG backdrop token`).toBe(expectedLift);
          expect(styles.boxFill, `${label}: Fig. 3 card surface token`).toBe(expectedPaper);
-         expect(styles.signalFill, `${label}: Fig. 3 oxide-red signal token`).toBe(expectedSignal);
+         expect(styles.signalStroke, `${label}: Fig. 3 core fault-verdict trace arrow uses --signal`).toBe(
+            expectedSignal
+         );
+
+         // Strict --signal scarcity on Fig. 3: zero boxes, text labels, or eyebrows in --signal; <= 2 trace elements
+         const signalElements = styles.renderedPaints.filter(
+            (p) => p.fill === expectedSignal || p.stroke === expectedSignal
+         );
+         const signalTextOrBoxes = signalElements.filter(
+            (p) => p.tag === "rect" || p.tag === "text" || p.cls.includes("accent-bar")
+         );
+         expect(
+            signalTextOrBoxes,
+            `${label}: Fig. 3 resting boxes, eyebrows, labels, and accent bars must not use --signal`
+         ).toEqual([]);
+         expect(
+            signalElements.length,
+            `${label}: Fig. 3 must reserve --signal to 1-2 restrained trace elements`
+         ).toBeGreaterThanOrEqual(1);
+         expect(
+            signalElements.length,
+            `${label}: Fig. 3 must reserve --signal to 1-2 restrained trace elements`
+         ).toBeLessThanOrEqual(2);
 
          expect(
             contrastRatio(styles.titleFill, styles.boxFill),
@@ -305,13 +329,17 @@ test.describe("Fig. 2 & Fig. 3 — Light/Dark themes, Lightbox, Print, and Zero-
             `${label}: Fig. 3 card body contrast >= 4.5`
          ).toBeGreaterThanOrEqual(4.5);
          expect(
+            contrastRatio(styles.eyebrowFill, styles.boxFill),
+            `${label}: Fig. 3 eyebrow contrast >= 4.5`
+         ).toBeGreaterThanOrEqual(4.5);
+         expect(
             contrastRatio(styles.metaFill, styles.svgBgFill),
             `${label}: Fig. 3 header meta contrast >= 4.5`
          ).toBeGreaterThanOrEqual(4.5);
          expect(
-            contrastRatio(styles.signalFill, styles.svgBgFill),
-            `${label}: Fig. 3 signal label contrast >= 4.5`
-         ).toBeGreaterThanOrEqual(4.5);
+            contrastRatio(styles.signalStroke, styles.svgBgFill),
+            `${label}: Fig. 3 signal trace arrow non-text contrast >= 3`
+         ).toBeGreaterThanOrEqual(3);
          expect(
             contrastRatio(styles.legendFill, styles.svgBgFill),
             `${label}: Fig. 3 legend contrast >= 4.5`
@@ -442,24 +470,29 @@ test.describe("Fig. 2 & Fig. 3 — Light/Dark themes, Lightbox, Print, and Zero-
          const fig3 = document.querySelectorAll("#figures figure.figure")[2];
          const svg = fig3.querySelector("svg");
          const fig2Sheet = fig2.querySelector(".plate__sheet");
+         const fig2Img = fig2Sheet.querySelector("img");
          return {
             colorScheme: getComputedStyle(document.documentElement).colorScheme,
             bodyBg: getComputedStyle(document.body).backgroundColor,
             bodyColor: getComputedStyle(document.body).color,
+            fig2SheetBg: getComputedStyle(fig2Sheet).backgroundColor,
             fig2SheetFilter: getComputedStyle(fig2Sheet).filter,
+            fig2ImgFilter: getComputedStyle(fig2Img).filter,
             svgBgFill: getComputedStyle(svg.querySelector(".sig-plate__bg")).fill,
             svgTitleFill: getComputedStyle(svg.querySelector(".sig-plate__title")).fill,
-            svgSignalFill: getComputedStyle(svg.querySelector(".sig-plate__signal-label")).fill,
+            svgSignalStroke: getComputedStyle(svg.querySelector("path.sig-plate__edge--signal")).stroke,
          };
       });
 
       expect(printStyles.colorScheme).toBe("light");
       expect(printStyles.bodyBg).toBe("rgb(255, 255, 255)");
       expect(printStyles.bodyColor).toBe("rgb(0, 0, 0)");
+      expect(printStyles.fig2SheetBg).toBe("rgb(255, 255, 255)");
       expect(printStyles.fig2SheetFilter).toBe("none");
+      expect(printStyles.fig2ImgFilter).toBe("none");
       expect(printStyles.svgBgFill).toBe("rgb(255, 255, 255)");
       expect(printStyles.svgTitleFill).toBe("rgb(0, 0, 0)");
-      expect(printStyles.svgSignalFill).toBe("rgb(176, 49, 27)");
+      expect(printStyles.svgSignalStroke).toBe("rgb(176, 49, 27)");
    });
 });
 
