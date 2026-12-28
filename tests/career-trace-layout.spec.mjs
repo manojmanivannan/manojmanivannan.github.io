@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectAnchorClearsMasthead } from "./helpers.mjs";
+import { contrastRatio, expectAnchorClearsMasthead } from "./helpers.mjs";
 
 const LIGHT_SIGNAL_RGB = "rgb(176, 49, 27)";
 const DARK_SIGNAL_RGB = "rgb(223, 95, 60)";
@@ -25,33 +25,6 @@ const EXPECTED_VERTICAL_MILESTONES = [
       present: true,
    },
 ];
-
-/**
- * Parse an rgb(...) or rgba(...) CSS color string into [r, g, b] (0..255).
- */
-function parseRgb(colorStr) {
-   const match = colorStr.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
-   if (!match) {
-      throw new Error(`Unable to parse RGB color: "${colorStr}"`);
-   }
-   return [Number(match[1]), Number(match[2]), Number(match[3])];
-}
-
-function relativeLuminance([r, g, b]) {
-   const toLinear = (channel) => {
-      const s = channel / 255;
-      return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-   };
-   return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
-}
-
-function contrastRatio(fgColor, bgColor) {
-   const l1 = relativeLuminance(parseRgb(fgColor));
-   const l2 = relativeLuminance(parseRgb(bgColor));
-   const lighter = Math.max(l1, l2);
-   const darker = Math.min(l1, l2);
-   return (lighter + 0.05) / (darker + 0.05);
-}
 
 test.describe("Career Trace texture legend", () => {
    for (const theme of ["light", "dark"]) {
@@ -312,8 +285,14 @@ test.describe("Career Trace accessibility, reduced motion, no-JS, and print", ()
       await page.goto("/");
 
       const svg = page.locator("#trace .trace__svg");
-      await expect(svg).toHaveAttribute("role", "img");
+      await expect(svg).toHaveAttribute("role", "group");
       await expect(svg).toHaveAttribute("aria-labelledby", "trace-title trace-desc");
+
+      // Interactive milestone links remain exposed in the accessibility tree (not masked by role="img")
+      const accessibleLinks = svg.getByRole("link");
+      await expect(accessibleLinks).toHaveCount(EXPECTED_VERTICAL_MILESTONES.length);
+      await expect(accessibleLinks.first()).toHaveAccessibleName(/2014.*Politecnico di Milano/i);
+      await expect(accessibleLinks.last()).toHaveAccessibleName(/2026.*Research & innovation lead engineer/i);
 
       const titleText = await page.locator("#trace-title").textContent();
       const descText = (await page.locator("#trace-desc").textContent())?.replace(/\s+/g, " ").trim() || "";

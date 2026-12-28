@@ -33,6 +33,7 @@
       updates the polite readout without leaking state between nodes. */
    if (trace) {
       var traceSvg = trace.querySelector(".trace__svg");
+      var traceList = trace.querySelector(".trace__list");
       var traceReadout = document.getElementById("trace-readout");
       var idleReadoutText = traceReadout ? traceReadout.textContent.trim() : "";
       var svgMilestones = Array.prototype.slice.call(
@@ -118,42 +119,41 @@
          }
       }
 
-      svgMilestones.forEach(function (node) {
-         var id = node.getAttribute("data-milestone");
-         node.addEventListener("mouseenter", function () {
+      function bindMilestoneHover(el, id) {
+         el.addEventListener("mouseenter", function () {
             hoveredMilestone = id;
             setActiveMilestone(id);
          });
-         node.addEventListener("mouseleave", function () {
+         el.addEventListener("mouseleave", function () {
             if (hoveredMilestone === id) {
                hoveredMilestone = null;
                setActiveMilestone(focusedMilestone);
             }
          });
-         node.addEventListener("focus", function () {
+      }
+
+      function bindMilestoneFocus(el, id) {
+         el.addEventListener("focus", function () {
             focusedMilestone = id;
             setActiveMilestone(id);
          });
-         node.addEventListener("blur", function () {
+         el.addEventListener("blur", function () {
             if (focusedMilestone === id) {
                focusedMilestone = null;
                setActiveMilestone(hoveredMilestone);
             }
          });
+      }
+
+      svgMilestones.forEach(function (node) {
+         var id = node.getAttribute("data-milestone");
+         bindMilestoneHover(node, id);
+         bindMilestoneFocus(node, id);
       });
 
       svgLabels.forEach(function (label) {
          var id = label.getAttribute("data-milestone");
-         label.addEventListener("mouseenter", function () {
-            hoveredMilestone = id;
-            setActiveMilestone(id);
-         });
-         label.addEventListener("mouseleave", function () {
-            if (hoveredMilestone === id) {
-               hoveredMilestone = null;
-               setActiveMilestone(focusedMilestone);
-            }
-         });
+         bindMilestoneHover(label, id);
          label.addEventListener("click", function () {
             var paired = milestoneById[id];
             if (paired) paired.click();
@@ -162,24 +162,17 @@
 
       mobileLinks.forEach(function (link) {
          var id = link.getAttribute("data-milestone");
-         link.addEventListener("focus", function () {
-            focusedMilestone = id;
-            setActiveMilestone(id);
-         });
-         link.addEventListener("blur", function () {
-            if (focusedMilestone === id) {
-               focusedMilestone = null;
-               setActiveMilestone(hoveredMilestone);
-            }
-         });
+         bindMilestoneHover(link, id);
+         bindMilestoneFocus(link, id);
       });
 
-      if (traceSvg) {
-         traceSvg.addEventListener("mouseleave", function () {
+      [traceSvg, traceList].forEach(function (container) {
+         if (!container) return;
+         container.addEventListener("mouseleave", function () {
             hoveredMilestone = null;
             setActiveMilestone(focusedMilestone);
          });
-      }
+      });
 
       var activeTarget = null;
       var targetHighlightTimer = null;

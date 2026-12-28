@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { contrastRatio } from "./helpers.mjs";
 
 const EXPECTED_COMPONENTS = [
    "React Canvas / Chat UI",
@@ -33,27 +34,6 @@ const EXPECTED_STEPS = [
    { n: 13, title: "Publish to Event Broker" },
    { n: 14, title: "Stream Live & Replay Events" },
 ];
-
-function parseRgb(color) {
-   const match = color.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
-   if (!match) return null;
-   return [Number(match[1]), Number(match[2]), Number(match[3])];
-}
-
-function relativeLuminance([r, g, b]) {
-   const toLinear = (channel) => {
-      const s = channel / 255;
-      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-   };
-   return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
-}
-
-function contrastRatio(rgbA, rgbB) {
-   const l1 = relativeLuminance(rgbA);
-   const l2 = relativeLuminance(rgbB);
-   const [lighter, darker] = l1 >= l2 ? [l1, l2] : [l2, l1];
-   return (lighter + 0.05) / (darker + 0.05);
-}
 
 test.describe("Fig. 1 — AgentGraph Studio inline SVG plate", () => {
    test("renders as a crisp theme-aware inline SVG with all 10 components, 14 steps, zero clipping/overlap, and AA contrast in Light and Dark themes", async ({
@@ -200,16 +180,10 @@ test.describe("Fig. 1 — AgentGraph Studio inline SVG plate", () => {
          expect(geometry.firstNodeFill).toBe(expectedPaper);
          expect(geometry.firstNodeTextFill).toBe(expectedInk);
 
-         const nodeContrast = contrastRatio(
-            parseRgb(geometry.firstNodeTextFill),
-            parseRgb(geometry.firstNodeFill)
-         );
+         const nodeContrast = contrastRatio(geometry.firstNodeTextFill, geometry.firstNodeFill);
          expect(nodeContrast, `node contrast in ${scheme}`).toBeGreaterThanOrEqual(4.5);
 
-         const stepContrast = contrastRatio(
-            parseRgb(geometry.firstStepTextFill),
-            parseRgb(geometry.firstStepPillFill)
-         );
+         const stepContrast = contrastRatio(geometry.firstStepTextFill, geometry.firstStepPillFill);
          expect(stepContrast, `step label contrast in ${scheme}`).toBeGreaterThanOrEqual(4.5);
       }
    });
@@ -293,6 +267,86 @@ test.describe("Fig. 1 — AgentGraph Studio inline SVG plate", () => {
       await expect(nodeRunner).toHaveCSS("opacity", "1");
       await expect(edge1).toHaveCSS("opacity", "1");
       await expect(caption).toContainText(/all 14 stages/i);
+   });
+
+   test("stepper reserves oxide-red accent strictly for active numbered steps and maintains WCAG AA contrast in Light and Dark themes", async ({
+      page,
+   }) => {
+      for (const { scheme, inkRgb, paperRgb, liftRgb, signalRgb } of [
+         {
+            scheme: "light",
+            inkRgb: "rgb(20, 23, 28)",
+            paperRgb: "rgb(236, 238, 235)",
+            liftRgb: "rgb(244, 245, 242)",
+            signalRgb: "rgb(176, 49, 27)",
+         },
+         {
+            scheme: "dark",
+            inkRgb: "rgb(233, 236, 231)",
+            paperRgb: "rgb(20, 25, 23)",
+            liftRgb: "rgb(28, 33, 30)",
+            signalRgb: "rgb(223, 95, 60)",
+         },
+      ]) {
+         await page.emulateMedia({ colorScheme: scheme });
+         await page.setViewportSize({ width: 1280, height: 900 });
+         await page.goto("/");
+
+         const fig1 = page.locator("#figures figure.figure").first();
+         const toolbar = fig1.getByRole("toolbar", { name: /execution stages/i });
+         const allBtn = toolbar.getByRole("button", { name: /^All$/i });
+         const step7Btn = toolbar.getByRole("button", { name: /Step 7:/i });
+
+         // Resting "All" button uses restrained editorial ink styling (no --signal fill or border)
+         await expect(allBtn).toHaveAttribute("aria-pressed", "true");
+         const allStyles = await allBtn.evaluate((el) => {
+            const cs = getComputedStyle(el);
+            const plateBg = getComputedStyle(el.closest(".plate")).backgroundColor;
+            return {
+               color: cs.color,
+               bg: cs.backgroundColor,
+               borderBottomColor: cs.borderBottomColor,
+               plateBg,
+            };
+         });
+
+         expect(allStyles.color, `${scheme}: resting All text uses --ink`).toBe(inkRgb);
+         expect(allStyles.borderBottomColor, `${scheme}: resting All border uses --ink`).toBe(inkRgb);
+         expect(allStyles.bg, `${scheme}: resting All does not use solid --signal fill`).not.toBe(signalRgb);
+         const effectiveAllBg =
+            allStyles.bg === "rgba(0, 0, 0, 0)" || allStyles.bg === "transparent"
+               ? allStyles.plateBg
+               : allStyles.bg;
+         expect(effectiveAllBg, `${scheme}: resting All sits on plate/paper surface`).toBe(liftRgb);
+         expect(
+            contrastRatio(allStyles.color, effectiveAllBg),
+            `${scheme}: resting All button contrast >= 4.5`
+         ).toBeGreaterThanOrEqual(4.5);
+
+         // Activating a numbered step applies restrained --signal redline accent with WCAG AA text contrast
+         await step7Btn.click();
+         await expect(step7Btn).toHaveAttribute("aria-pressed", "true");
+         await expect(step7Btn).toHaveCSS("background-color", paperRgb);
+         await expect(step7Btn).toHaveCSS("color", inkRgb);
+         await expect(step7Btn).toHaveCSS("border-bottom-color", signalRgb);
+
+         const stepStyles = await step7Btn.evaluate((el) => {
+            const cs = getComputedStyle(el);
+            return {
+               color: cs.color,
+               bg: cs.backgroundColor,
+               boxShadow: cs.boxShadow,
+            };
+         });
+
+         expect(stepStyles.boxShadow, `${scheme}: active step includes --signal redline underline`).toContain(
+            signalRgb
+         );
+         expect(
+            contrastRatio(stepStyles.color, stepStyles.bg),
+            `${scheme}: active step text contrast >= 4.5`
+         ).toBeGreaterThanOrEqual(4.5);
+      }
    });
 
    test("stepper supports keyboard arrow, Home/End, Escape navigation, visible focus rings, and dark-mode oxide-red highlights", async ({

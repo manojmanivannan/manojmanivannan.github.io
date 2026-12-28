@@ -1,28 +1,5 @@
 import { expect, test } from "@playwright/test";
-
-function parseRgb(rgbString) {
-   const match = rgbString.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-   if (!match) {
-      throw new Error(`Unable to parse RGB color: ${rgbString}`);
-   }
-   return [Number(match[1]), Number(match[2]), Number(match[3])];
-}
-
-function relativeLuminance([r, g, b]) {
-   const channel = (v) => {
-      const s = v / 255;
-      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-   };
-   return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-}
-
-function contrastRatio(fgRgb, bgRgb) {
-   const l1 = relativeLuminance(parseRgb(fgRgb));
-   const l2 = relativeLuminance(parseRgb(bgRgb));
-   const lighter = Math.max(l1, l2);
-   const darker = Math.min(l1, l2);
-   return (lighter + 0.05) / (darker + 0.05);
-}
+import { contrastRatio } from "./helpers.mjs";
 
 test.describe("Work metadata strips & quantitative anchors", () => {
    test("every Work entry displays a compact monospace stack and outcome metadata strip", async ({
