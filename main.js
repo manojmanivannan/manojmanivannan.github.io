@@ -665,4 +665,205 @@
 
       paintTheme(currentTheme());
    }
+
+   /* ---- Print / Save CV ---------------------------------------------- */
+   var printTriggers = document.querySelectorAll("[data-print-trigger]");
+
+   if (printTriggers.length) {
+      Array.prototype.forEach.call(printTriggers, function (trigger) {
+         trigger.addEventListener("click", function () {
+            if (typeof window.print === "function") {
+               window.print();
+            }
+         });
+      });
+   }
+
+   /* ---- Declarative copy-to-clipboard ---------------------------------
+      Invoker Commands (command="--copy" commandfor="...") with a single
+      click-event fallback for browsers without CommandEvent. */
+   var copyTimers = new WeakMap();
+   var lastCopyAnnouncement = "";
+
+   function reportCopy(button, ok, copiedText) {
+      var container = button.parentElement;
+      var status = container ? container.querySelector("[data-copy-status]") : null;
+      var defaultLabel = button.getAttribute("data-copy-label") || "Copy";
+      var copiedLabel = button.getAttribute("data-copied-label") || "Copied";
+      var errorLabel = button.getAttribute("data-copy-error-label") || "Copy failed";
+
+      window.clearTimeout(copyTimers.get(button));
+      button.removeAttribute("data-copied");
+      button.removeAttribute("data-failed");
+
+      button.textContent = ok ? copiedLabel : errorLabel;
+      button.setAttribute(ok ? "data-copied" : "data-failed", "");
+
+      if (status) {
+         var announcement = ok
+            ? "Copied " + copiedText + " to clipboard."
+            : "Could not copy " + copiedText + ". Please copy it manually.";
+         if (announcement === lastCopyAnnouncement) {
+            announcement += "\u00A0";
+         }
+         lastCopyAnnouncement = announcement;
+         status.textContent = "";
+         window.requestAnimationFrame(function () {
+            status.textContent = announcement;
+         });
+      }
+
+      copyTimers.set(
+         button,
+         window.setTimeout(function () {
+            button.removeAttribute("data-copied");
+            button.removeAttribute("data-failed");
+            button.textContent = defaultLabel;
+            if (status) {
+               status.textContent = "";
+            }
+         }, 2000)
+      );
+   }
+
+   async function copyFromTarget(button, target) {
+      var text = target.matches("input, textarea")
+         ? target.value
+         : (target.innerText || target.textContent || "").trim();
+      if (!text) return;
+
+      try {
+         if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+            throw new Error("Clipboard API unavailable");
+         }
+         await navigator.clipboard.writeText(text);
+         reportCopy(button, true, text);
+      } catch (error) {
+         reportCopy(button, false, text);
+      }
+   }
+
+   if ("CommandEvent" in window && "commandForElement" in HTMLButtonElement.prototype) {
+      document.addEventListener(
+         "command",
+         function (event) {
+            if (event.command === "--copy" && event.source && event.target) {
+               copyFromTarget(event.source, event.target);
+            }
+         },
+         true
+      );
+   } else {
+      document.addEventListener("click", function (event) {
+         if (event.defaultPrevented) return;
+         var button = event.target.closest('button[command="--copy"]');
+         if (!button) return;
+         var targetId = button.getAttribute("commandfor");
+         var target = targetId ? document.getElementById(targetId) : null;
+         if (target) copyFromTarget(button, target);
+      });
+   }
+
+   /* ---- Async contact form --------------------------------------------
+      Progressively enhances standard HTML POST to submit JSON via fetch,
+      prevent duplicate submissions, and announce outcomes inline. */
+   var contactForm = document.querySelector("[data-contact-form]");
+
+   if (contactForm && typeof window.fetch === "function") {
+      var submitButton = contactForm.querySelector('button[type="submit"]');
+      var formStatus = contactForm.querySelector("[data-form-status]");
+      var emailAnchor = document.getElementById("contact-email");
+      var fallbackEmail = emailAnchor ? emailAnchor.textContent.trim() : "manojm18@live.in";
+      var fallbackHref = emailAnchor ? emailAnchor.getAttribute("href") : "mailto:" + fallbackEmail;
+      var idleSubmitLabel = submitButton ? submitButton.textContent.trim() : "Send message";
+      var isSubmitting = false;
+
+      function showFormError(reason) {
+         if (!formStatus) return;
+         formStatus.setAttribute("data-state", "error");
+         formStatus.textContent = "";
+         formStatus.appendChild(
+            document.createTextNode(
+               "Could not send your message (" +
+                  reason +
+                  "). Your draft is preserved — try again, or email "
+            )
+         );
+         var directLink = document.createElement("a");
+         directLink.setAttribute("href", fallbackHref || "mailto:" + fallbackEmail);
+         directLink.textContent = fallbackEmail;
+         formStatus.appendChild(directLink);
+         formStatus.appendChild(document.createTextNode(" directly."));
+      }
+
+      contactForm.addEventListener("submit", async function (event) {
+         event.preventDefault();
+
+         if (isSubmitting) return;
+         if (typeof contactForm.checkValidity === "function" && !contactForm.checkValidity()) {
+            contactForm.reportValidity();
+            return;
+         }
+
+         isSubmitting = true;
+         contactForm.setAttribute("aria-busy", "true");
+         if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending…";
+         }
+         if (formStatus) {
+            formStatus.setAttribute("data-state", "pending");
+            formStatus.textContent = "Sending your message…";
+         }
+
+         var payload = {};
+         var formData = new FormData(contactForm);
+         formData.forEach(function (value, key) {
+            payload[key] = typeof value === "string" ? value : "";
+         });
+
+         try {
+            var response = await window.fetch(contactForm.action, {
+               method: (contactForm.getAttribute("method") || "POST").toUpperCase(),
+               headers: {
+                  Accept: "application/json",
+                  "Content-Type": "application/json",
+               },
+               body: JSON.stringify(payload),
+            });
+
+            var confirmed = response.status === 200;
+            if (confirmed) {
+               try {
+                  var body = await response.json();
+                  if (body && body.ok === false) {
+                     confirmed = false;
+                  }
+               } catch (parseError) {
+                  /* Non-JSON 200 response still counts as confirmed success */
+               }
+            }
+
+            if (confirmed) {
+               contactForm.reset();
+               if (formStatus) {
+                  formStatus.setAttribute("data-state", "success");
+                  formStatus.textContent =
+                     "Message sent. Thank you — I will get back to you soon.";
+               }
+            } else {
+               showFormError("server returned " + response.status);
+            }
+         } catch (networkError) {
+            showFormError("network error");
+         } finally {
+            isSubmitting = false;
+            contactForm.removeAttribute("aria-busy");
+            if (submitButton) {
+               submitButton.disabled = false;
+               submitButton.textContent = idleSubmitLabel;
+            }
+         }
+      });
+   }
 })();

@@ -65,6 +65,18 @@ const EXPECTED_MILESTONES = [
    },
 ];
 
+async function tabToFirstMilestone(page) {
+   await page.locator("[data-theme-toggle]").focus();
+   for (let step = 0; step < 10; step += 1) {
+      await page.keyboard.press("Tab");
+      const insideSvg = await page.evaluate(() =>
+         Boolean(document.activeElement && document.activeElement.closest("#trace .trace__svg"))
+      );
+      if (insideSvg) return;
+   }
+   throw new Error("Could not reach first SVG Career Trace milestone via Tab");
+}
+
 test.describe("Interactive Career Trace milestones", () => {
    test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -81,12 +93,14 @@ test.describe("Interactive Career Trace milestones", () => {
          const milestones = page.locator("#trace .trace__svg a[data-target]");
          await expect(milestones).toHaveCount(EXPECTED_MILESTONES.length);
 
-         // Tab from the masthead theme toggle straight through all 8 SVG milestones in chronological order
-         await page.locator("[data-theme-toggle]").focus();
+         // Tab into the first SVG milestone, then Tab through all 8 in chronological order
+         await tabToFirstMilestone(page);
 
          for (let i = 0; i < EXPECTED_MILESTONES.length; i += 1) {
             const expected = EXPECTED_MILESTONES[i];
-            await page.keyboard.press("Tab");
+            if (i > 0) {
+               await page.keyboard.press("Tab");
+            }
 
             const focused = await page.evaluate(() => {
                const el = document.activeElement;
@@ -223,10 +237,13 @@ test.describe("Interactive Career Trace milestones", () => {
       const readout = page.locator('#trace [aria-live="polite"]');
       const idleText = (await readout.textContent())?.trim() || "";
 
-      await page.locator("[data-theme-toggle]").focus();
+      await tabToFirstMilestone(page);
 
-      for (const milestone of EXPECTED_MILESTONES) {
-         await page.keyboard.press("Tab");
+      for (let i = 0; i < EXPECTED_MILESTONES.length; i += 1) {
+         const milestone = EXPECTED_MILESTONES[i];
+         if (i > 0) {
+            await page.keyboard.press("Tab");
+         }
          const control = page.locator(`#trace .trace__svg a[data-milestone="${milestone.year}"]`);
          const expectedSummary = (await control.getAttribute("data-summary")) || "";
 
@@ -365,8 +382,7 @@ test.describe("Interactive Career Trace milestones", () => {
          );
 
       // Focus 2014 via keyboard
-      await page.locator("[data-theme-toggle]").focus();
-      await page.keyboard.press("Tab");
+      await tabToFirstMilestone(page);
       await expect(node2014).toBeFocused();
       await expect(readout).toContainText("Sept 2014 – Oct 2017");
       await expect.poll(activeSegments).toEqual(["2014"]);
