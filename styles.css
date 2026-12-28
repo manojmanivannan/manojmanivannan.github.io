@@ -293,6 +293,78 @@ b {
    color: var(--ink);
 }
 
+.docmeta__actions {
+   margin-top: 10px;
+}
+
+.docmeta__print {
+   display: inline-flex;
+   align-items: center;
+   font-family: var(--mono);
+   font-size: 0.7rem;
+   letter-spacing: 0.02em;
+   color: var(--ink-2);
+   background: none;
+   border: 0;
+   border-bottom: 1px solid var(--rule-2);
+   padding: 4px 0 3px;
+   min-block-size: 28px;
+   cursor: pointer;
+   transition: color 0.2s ease, border-bottom-color 0.2s ease;
+}
+
+.docmeta__print:hover {
+   color: var(--ink);
+   border-bottom-color: var(--signal);
+}
+
+.docmeta__print:focus-visible {
+   outline: 2px solid var(--signal);
+   outline-offset: 3px;
+}
+
+/* Hairline proof ledger: four quantified career anchors near the fold. */
+.proof {
+   display: grid;
+   grid-template-columns: repeat(4, minmax(0, 1fr));
+   margin: clamp(28px, 3.6vw, 44px) 0 0;
+   border-top: 1px solid var(--rule);
+   border-bottom: 1px solid var(--rule);
+}
+
+.proof__item {
+   padding: 14px 20px;
+}
+
+.proof__item:first-child {
+   padding-left: 0;
+}
+
+.proof__item:last-child {
+   padding-right: 0;
+}
+
+.proof__item + .proof__item {
+   border-left: 1px solid var(--rule);
+}
+
+.proof__value {
+   font-family: var(--serif);
+   font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+   line-height: 1.15;
+   letter-spacing: -0.02em;
+   color: var(--ink);
+   font-variant-numeric: lining-nums tabular-nums;
+}
+
+.proof__label {
+   margin: 5px 0 0;
+   font-family: var(--mono);
+   font-size: 0.7rem;
+   line-height: 1.45;
+   color: var(--ink-3);
+}
+
 /* ------------------------------------------------------------------
    Career trace
    ------------------------------------------------------------------ */
@@ -1258,6 +1330,12 @@ b {
    .docmeta__row:nth-last-child(-n + 2) {
       border-bottom: none;
    }
+
+   .docmeta__actions {
+      margin-top: 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+   }
 }
 
 @media (max-width: 860px) {
@@ -1283,6 +1361,28 @@ b {
 
    .section__body {
       max-width: 68ch;
+   }
+
+   .proof {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+   }
+
+   .proof__item {
+      padding: 12px 16px;
+   }
+
+   .proof__item:nth-child(odd) {
+      padding-left: 0;
+      border-left: none;
+   }
+
+   .proof__item:nth-child(even) {
+      padding-right: 0;
+      border-left: 1px solid var(--rule);
+   }
+
+   .proof__item:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
    }
 }
 
@@ -1427,8 +1527,12 @@ b {
 }
 
 @media print {
-   /* Printing is paper: never inherit the dark sheet, whatever the screen
-      preference or explicit data-theme override. */
+   @page {
+      margin: 16mm 14mm;
+   }
+
+   /* Printing is paper: override :root[data-theme="dark"] specificity so
+      print never inherits the dark sheet, whatever the screen preference. */
    :root,
    :root[data-theme="light"],
    :root[data-theme="dark"] {
@@ -1446,14 +1550,72 @@ b {
 
    body {
       font-size: 10.5pt;
+      background: var(--paper);
+      color: var(--ink);
    }
 
    .masthead,
    .skip,
+   .docmeta__actions,
+   [data-print-trigger],
    .form,
    .lightbox,
    .lightbox[open] {
       display: none;
+   }
+
+   .hero {
+      padding-block: 0 16pt;
+   }
+
+   .hero__inner {
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 28px;
+      align-items: end;
+   }
+
+   .docmeta {
+      display: block;
+      margin-top: 0;
+   }
+
+   .docmeta__row,
+   .docmeta__row:nth-last-child(-n + 2) {
+      border-bottom: 1px solid var(--rule);
+   }
+
+   .docmeta__row:last-child {
+      border-bottom: none;
+   }
+
+   .proof {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 20pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+   }
+
+   .proof__item,
+   .proof__item:nth-child(odd),
+   .proof__item:nth-child(even) {
+      padding: 10px 14px;
+      border-top: none;
+      border-left: 1px solid var(--rule);
+   }
+
+   .proof__item:first-child {
+      padding-left: 0;
+      border-left: none;
+   }
+
+   .proof__item:last-child {
+      padding-right: 0;
+   }
+
+   .trace {
+      margin-top: 24pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
    }
 
    .section__head {
@@ -1467,8 +1629,23 @@ b {
 
    .figure,
    .role,
+   .spec__row,
    .trace {
       break-inside: avoid;
+      page-break-inside: avoid;
+   }
+
+   .section__head,
+   h2,
+   h3 {
+      break-after: avoid;
+      page-break-after: avoid;
+   }
+
+   p,
+   li {
+      orphans: 3;
+      widows: 3;
    }
 
    .trace__svg {
@@ -1481,6 +1658,7 @@ b {
 
    .trace--armed .trace__line {
       stroke-dashoffset: 0;
+      transition: none;
    }
 
    .trace--armed .trace__fade,
@@ -1490,6 +1668,7 @@ b {
    .trace--armed .trace__note,
    .trace--armed .trace__present {
       opacity: 1;
+      transition: none;
    }
 
    a {

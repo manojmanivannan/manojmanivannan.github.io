@@ -394,4 +394,17 @@
 
       paintTheme(currentTheme());
    }
+
+   /* ---- Print / Save CV ---------------------------------------------- */
+   var printTriggers = document.querySelectorAll("[data-print-trigger]");
+
+   if (printTriggers.length) {
+      Array.prototype.forEach.call(printTriggers, function (trigger) {
+         trigger.addEventListener("click", function () {
+            if (typeof window.print === "function") {
+               window.print();
+            }
+         });
+      });
+   }
 })();
