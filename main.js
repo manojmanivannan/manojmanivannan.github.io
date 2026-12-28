@@ -28,6 +28,277 @@
       traceObserver.observe(trace);
    }
 
+   /* ---- Career trace interactivity -----------------------------------
+      Hovering or focusing a milestone highlights its lane segment and
+      updates the polite readout without leaking state between nodes. */
+   if (trace) {
+      var traceSvg = trace.querySelector(".trace__svg");
+      var traceReadout = document.getElementById("trace-readout");
+      var idleReadoutText = traceReadout ? traceReadout.textContent.trim() : "";
+      var svgMilestones = Array.prototype.slice.call(
+         trace.querySelectorAll(".trace__svg .trace__milestone[data-milestone]")
+      );
+      var mobileLinks = Array.prototype.slice.call(
+         trace.querySelectorAll(".trace__list .trace__link[data-milestone]")
+      );
+      var svgLabels = Array.prototype.slice.call(
+         trace.querySelectorAll(".trace__labels text[data-milestone]")
+      );
+      var traceSegments = Array.prototype.slice.call(
+         trace.querySelectorAll(".trace__segments [data-segment]")
+      );
+      var traceLeaders = Array.prototype.slice.call(
+         trace.querySelectorAll(".trace__leaders [data-milestone]")
+      );
+
+      var milestoneById = Object.create(null);
+      svgMilestones.forEach(function (el) {
+         milestoneById[el.getAttribute("data-milestone")] = el;
+      });
+      mobileLinks.forEach(function (el) {
+         var id = el.getAttribute("data-milestone");
+         if (!milestoneById[id]) {
+            milestoneById[id] = el;
+         }
+      });
+
+      var hoveredMilestone = null;
+      var focusedMilestone = null;
+      var activeMilestone = null;
+
+      function setActiveMilestone(id) {
+         var nextId = id && milestoneById[id] ? id : null;
+         if (nextId === activeMilestone) return;
+         activeMilestone = nextId;
+
+         traceSegments.forEach(function (seg) {
+            seg.classList.toggle("is-active", seg.getAttribute("data-segment") === nextId);
+         });
+         traceLeaders.forEach(function (leader) {
+            leader.classList.toggle("is-active", leader.getAttribute("data-milestone") === nextId);
+         });
+         svgMilestones.forEach(function (node) {
+            node.classList.toggle("is-active", node.getAttribute("data-milestone") === nextId);
+         });
+         svgLabels.forEach(function (label) {
+            label.classList.toggle("is-active", label.getAttribute("data-milestone") === nextId);
+         });
+
+         if (!traceReadout) return;
+
+         if (!nextId) {
+            traceReadout.classList.remove("is-active");
+            traceReadout.textContent = idleReadoutText;
+            return;
+         }
+
+         var source = milestoneById[nextId];
+         var span = source.getAttribute("data-span") || "";
+         var summary = source.getAttribute("data-summary") || "";
+
+         traceReadout.classList.add("is-active");
+         traceReadout.textContent = "";
+
+         if (span) {
+            var spanEl = document.createElement("span");
+            spanEl.className = "trace__readout-span";
+            spanEl.textContent = span;
+            traceReadout.appendChild(spanEl);
+         }
+         if (span && summary) {
+            var sepEl = document.createElement("span");
+            sepEl.setAttribute("aria-hidden", "true");
+            sepEl.textContent = " · ";
+            traceReadout.appendChild(sepEl);
+         }
+         if (summary) {
+            var summaryEl = document.createElement("span");
+            summaryEl.textContent = summary;
+            traceReadout.appendChild(summaryEl);
+         }
+      }
+
+      svgMilestones.forEach(function (node) {
+         var id = node.getAttribute("data-milestone");
+         node.addEventListener("mouseenter", function () {
+            hoveredMilestone = id;
+            setActiveMilestone(id);
+         });
+         node.addEventListener("mouseleave", function () {
+            if (hoveredMilestone === id) {
+               hoveredMilestone = null;
+               setActiveMilestone(focusedMilestone);
+            }
+         });
+         node.addEventListener("focus", function () {
+            focusedMilestone = id;
+            setActiveMilestone(id);
+         });
+         node.addEventListener("blur", function () {
+            if (focusedMilestone === id) {
+               focusedMilestone = null;
+               setActiveMilestone(hoveredMilestone);
+            }
+         });
+      });
+
+      svgLabels.forEach(function (label) {
+         var id = label.getAttribute("data-milestone");
+         label.addEventListener("mouseenter", function () {
+            hoveredMilestone = id;
+            setActiveMilestone(id);
+         });
+         label.addEventListener("mouseleave", function () {
+            if (hoveredMilestone === id) {
+               hoveredMilestone = null;
+               setActiveMilestone(focusedMilestone);
+            }
+         });
+         label.addEventListener("click", function () {
+            var paired = milestoneById[id];
+            if (paired) paired.click();
+         });
+      });
+
+      mobileLinks.forEach(function (link) {
+         var id = link.getAttribute("data-milestone");
+         link.addEventListener("focus", function () {
+            focusedMilestone = id;
+            setActiveMilestone(id);
+         });
+         link.addEventListener("blur", function () {
+            if (focusedMilestone === id) {
+               focusedMilestone = null;
+               setActiveMilestone(hoveredMilestone);
+            }
+         });
+      });
+
+      if (traceSvg) {
+         traceSvg.addEventListener("mouseleave", function () {
+            hoveredMilestone = null;
+            setActiveMilestone(focusedMilestone);
+         });
+      }
+
+      var activeTarget = null;
+      var targetHighlightTimer = null;
+      var jumpToken = 0;
+
+      function clearTargetHighlight() {
+         if (targetHighlightTimer) {
+            window.clearTimeout(targetHighlightTimer);
+            targetHighlightTimer = null;
+         }
+         if (activeTarget) {
+            activeTarget.classList.remove("is-trace-target");
+            activeTarget = null;
+         }
+      }
+
+      function applyTargetHighlight(target, focusHeading) {
+         clearTargetHighlight();
+         activeTarget = target;
+         target.classList.add("is-trace-target");
+
+         if (focusHeading) {
+            var heading = target.querySelector("h3") || target;
+            var hadTabIndex = heading.hasAttribute("tabindex");
+            if (!hadTabIndex) {
+               heading.setAttribute("tabindex", "-1");
+               heading.addEventListener(
+                  "blur",
+                  function cleanupTabIndex() {
+                     heading.removeAttribute("tabindex");
+                  },
+                  { once: true }
+               );
+            }
+            heading.focus({ preventScroll: true });
+         }
+
+         targetHighlightTimer = window.setTimeout(function () {
+            if (activeTarget === target) {
+               target.classList.remove("is-trace-target");
+               activeTarget = null;
+            }
+            targetHighlightTimer = null;
+         }, 1800);
+      }
+
+      function whenScrollSettles(onSettled) {
+         var done = false;
+         var idleTimer = null;
+
+         function finish() {
+            if (done) return;
+            done = true;
+            window.clearTimeout(idleTimer);
+            window.removeEventListener("scrollend", finish);
+            window.removeEventListener("scroll", onScroll);
+            onSettled();
+         }
+
+         function onScroll() {
+            window.clearTimeout(idleTimer);
+            idleTimer = window.setTimeout(finish, 120);
+         }
+
+         window.addEventListener("scrollend", finish, { once: true });
+         window.addEventListener("scroll", onScroll, { passive: true });
+         idleTimer = window.setTimeout(finish, 120);
+      }
+
+      function handleMilestoneJump(event, link) {
+         if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+         ) {
+            return;
+         }
+
+         var targetSelector = link.getAttribute("data-target") || link.getAttribute("href");
+         if (!targetSelector || targetSelector.charAt(0) !== "#") return;
+
+         var target = document.querySelector(targetSelector);
+         if (!target) return;
+
+         event.preventDefault();
+         jumpToken += 1;
+         var currentJump = jumpToken;
+         var isKeyboard = event.detail === 0;
+         var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+         clearTargetHighlight();
+
+         if (window.location.hash !== targetSelector && window.history && window.history.pushState) {
+            window.history.pushState(null, "", targetSelector);
+         }
+
+         if (prefersReduced) {
+            target.scrollIntoView({ behavior: "instant", block: "start" });
+            applyTargetHighlight(target, isKeyboard);
+            return;
+         }
+
+         target.scrollIntoView({ behavior: "smooth", block: "start" });
+         whenScrollSettles(function () {
+            if (currentJump !== jumpToken) return;
+            applyTargetHighlight(target, isKeyboard);
+         });
+      }
+
+      svgMilestones.concat(mobileLinks).forEach(function (link) {
+         link.addEventListener("click", function (event) {
+            handleMilestoneJump(event, link);
+         });
+      });
+   }
+
    /* ---- Section indicator --------------------------------------------
       Mark the masthead link for the section under way. */
    var navLinks = Array.prototype.slice.call(

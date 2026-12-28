@@ -134,124 +134,210 @@
                      <path class="trace__fade trace__service" d="M860 208 H936" />
                   </g>
 
-                  <g class="trace__leaders" aria-hidden="true">
-                     <path class="trace__leader" d="M24 184.5 V189" />
-                     <path class="trace__leader" d="M176 173 V168.5" />
-                     <path class="trace__leader" d="M328 97.5 V92.5" />
-                     <path class="trace__leader" d="M480 110.5 V118" />
-                     <path class="trace__leader" d="M556 97.5 V92.5" />
-                     <path class="trace__leader" d="M708 97.5 V92.5" />
-                     <path class="trace__leader" d="M860 202 V197.5" />
-                     <path class="trace__leader" d="M936 116 V119.5" />
+                  <g class="trace__segments" aria-hidden="true">
+                     <path class="trace__segment trace__study" data-segment="2014" d="M24 180 H328" />
+                     <path class="trace__segment trace__study" data-segment="2016" d="M176 180 H252" />
+                     <path class="trace__segment" data-segment="2018" d="M328 180 V104 H556" />
+                     <path class="trace__segment" data-segment="2020" d="M480 104 H708" />
+                     <path class="trace__segment" data-segment="2021" d="M556 104 H708" />
+                     <path class="trace__segment" data-segment="2023" d="M708 104 H936" />
+                     <path class="trace__segment trace__service" data-segment="2025" d="M860 208 H936" />
+                     <path class="trace__segment" data-segment="2026" d="M912 104 H936" />
                   </g>
 
-                  <g class="trace__nodes" aria-hidden="true">
-                     <circle class="trace__node" cx="24" cy="180" r="3.5" />
-                     <circle class="trace__node" cx="176" cy="180" r="3.5" />
-                     <circle class="trace__node" cx="328" cy="104" r="3.5" />
-                     <circle class="trace__node" cx="480" cy="104" r="3.5" />
-                     <circle class="trace__node" cx="556" cy="104" r="3.5" />
-                     <circle class="trace__node" cx="708" cy="104" r="3.5" />
-                     <circle class="trace__node trace__node--minor" cx="860" cy="208" r="2.5" />
+                  <g class="trace__leaders" aria-hidden="true">
+                     <path class="trace__leader" data-milestone="2014" d="M24 184.5 V189" />
+                     <path class="trace__leader" data-milestone="2016" d="M176 173 V168.5" />
+                     <path class="trace__leader" data-milestone="2018" d="M328 97.5 V92.5" />
+                     <path class="trace__leader" data-milestone="2020" d="M480 110.5 V118" />
+                     <path class="trace__leader" data-milestone="2021" d="M556 97.5 V92.5" />
+                     <path class="trace__leader" data-milestone="2023" d="M708 97.5 V92.5" />
+                     <path class="trace__leader" data-milestone="2025" d="M860 202 V197.5" />
+                     <path class="trace__leader" data-milestone="2026" d="M936 116 V119.5" />
                   </g>
 
                   <g class="trace__labels" aria-hidden="true">
-                     <text class="trace__label" x="176" y="146" text-anchor="middle">
+                     <text class="trace__label" data-milestone="2016" x="176" y="146" text-anchor="middle">
                         <tspan x="176" dy="0">Research assistant,</tspan>
                         <tspan x="176" dy="16">Data Optima Lab</tspan>
                      </text>
-                     <text class="trace__label" x="328" y="68" text-anchor="middle">
+                     <text class="trace__label" data-milestone="2018" x="328" y="68" text-anchor="middle">
                         <tspan x="328" dy="0">Data analyst,</tspan>
                         <tspan x="328" dy="16">Empirix</tspan>
                      </text>
-                     <text class="trace__label" x="556" y="68" text-anchor="middle">
+                     <text class="trace__label" data-milestone="2021" x="556" y="68" text-anchor="middle">
                         <tspan x="556" dy="0">Tech lead,</tspan>
                         <tspan x="556" dy="16">Infovista</tspan>
                      </text>
-                     <text class="trace__label" x="480" y="132" text-anchor="middle">Scrum master</text>
-                     <text class="trace__label" x="708" y="68" text-anchor="middle">
+                     <text class="trace__label" data-milestone="2020" x="480" y="132" text-anchor="middle">Scrum master</text>
+                     <text class="trace__label" data-milestone="2023" x="708" y="68" text-anchor="middle">
                         <tspan x="708" dy="0">AI/ML engineer,</tspan>
                         <tspan x="708" dy="16">Infovista</tspan>
                      </text>
-                     <text class="trace__label" x="936" y="132" text-anchor="middle">
+                     <text class="trace__label" data-milestone="2026" x="936" y="132" text-anchor="middle">
                         <tspan x="936" dy="0">Research &amp; innovation</tspan>
                         <tspan x="936" dy="16">lead engineer</tspan>
                      </text>
-                     <text class="trace__label" x="860" y="176" text-anchor="middle">
+                     <text class="trace__label" data-milestone="2025" x="860" y="176" text-anchor="middle">
                         <tspan x="860" dy="0">Digital support volunteer</tspan>
                         <tspan x="860" dy="16">Frimley Green Library</tspan>
                      </text>
 
-                     <text class="trace__note" x="24" y="200" text-anchor="middle">
+                     <text class="trace__note" data-milestone="2014" x="24" y="200" text-anchor="middle">
                         <tspan x="24" dy="0">MSc Energy</tspan>
                         <tspan x="24" dy="14">Engineering,</tspan>
                         <tspan x="24" dy="14">Politecnico di Milano</tspan>
                      </text>
                   </g>
 
-                  <g class="trace__present" aria-hidden="true">
-                     <circle cx="936" cy="104" r="9" />
-                     <circle cx="936" cy="104" r="3.5" class="trace__now" />
+                  <g class="trace__nodes">
+                     <a class="trace__milestone" href="#education-polimi" data-milestone="2014" data-lane="study"
+                        data-target="#education-polimi" data-span="Sept 2014 – Oct 2017"
+                        data-summary="M.Sc. Energy Engineering, Politecnico di Milano — fully funded scholarship, building-systems energy modelling."
+                        aria-label="2014: MSc Energy Engineering, Politecnico di Milano, Sept 2014 – Oct 2017">
+                        <circle class="trace__hit" cx="24" cy="180" r="19" />
+                        <circle class="trace__focus-ring" cx="24" cy="180" r="10" />
+                        <circle class="trace__node" cx="24" cy="180" r="3.5" />
+                     </a>
+                     <a class="trace__milestone" href="#work-data-optima-lab" data-milestone="2016" data-lane="study"
+                        data-target="#work-data-optima-lab" data-span="Oct 2016 – Oct 2017"
+                        data-summary="Research Assistant, Data Optima Lab — ~85% HVAC forecast accuracy, published in Energies (MDPI)."
+                        aria-label="2016: Research assistant, Data Optima Lab, Oct 2016 – Oct 2017">
+                        <circle class="trace__hit" cx="176" cy="180" r="19" />
+                        <circle class="trace__focus-ring" cx="176" cy="180" r="10" />
+                        <circle class="trace__node" cx="176" cy="180" r="3.5" />
+                     </a>
+                     <a class="trace__milestone" href="#work-empirix-infovista" data-milestone="2018" data-lane="work"
+                        data-target="#work-empirix-infovista" data-span="Feb 2018 – Apr 2021"
+                        data-summary="Data Analyst Engineer, Empirix — cloud-native SIP analytics and ~$2M STIR/SHAKEN reporting."
+                        aria-label="2018: Data analyst, Empirix, Feb 2018 – Apr 2021">
+                        <circle class="trace__hit" cx="328" cy="104" r="19" />
+                        <circle class="trace__focus-ring" cx="328" cy="104" r="10" />
+                        <circle class="trace__node" cx="328" cy="104" r="3.5" />
+                     </a>
+                     <a class="trace__milestone" href="#work-empirix-infovista" data-milestone="2020" data-lane="work"
+                        data-target="#work-empirix-infovista" data-span="2020 – Mar 2023"
+                        data-summary="Scrum Master, Empirix &amp; Infovista — agile delivery alongside telecom analytics engineering."
+                        aria-label="2020: Scrum master, 2020 – Mar 2023">
+                        <circle class="trace__hit" cx="480" cy="104" r="19" />
+                        <circle class="trace__focus-ring" cx="480" cy="104" r="10" />
+                        <circle class="trace__node" cx="480" cy="104" r="3.5" />
+                     </a>
+                     <a class="trace__milestone" href="#work-empirix-infovista" data-milestone="2021" data-lane="work"
+                        data-target="#work-empirix-infovista" data-span="Apr 2021 – Mar 2023"
+                        data-summary="Tech Lead, Infovista — solution-package development after the April 2021 Empirix acquisition."
+                        aria-label="2021: Tech lead, Infovista, Apr 2021 – Mar 2023">
+                        <circle class="trace__hit" cx="556" cy="104" r="19" />
+                        <circle class="trace__focus-ring" cx="556" cy="104" r="10" />
+                        <circle class="trace__node" cx="556" cy="104" r="3.5" />
+                     </a>
+                     <a class="trace__milestone" href="#work-infovista-aiml" data-milestone="2023" data-lane="work"
+                        data-target="#work-infovista-aiml" data-span="Mar 2023 – May 2026"
+                        data-summary="AI/ML Engineer, GenAI Solutions — proprietary agentic framework and 20–30% faster call-failure triage."
+                        aria-label="2023: AI/ML engineer, Infovista, Mar 2023 – May 2026">
+                        <circle class="trace__hit" cx="708" cy="104" r="19" />
+                        <circle class="trace__focus-ring" cx="708" cy="104" r="10" />
+                        <circle class="trace__node" cx="708" cy="104" r="3.5" />
+                     </a>
+                     <a class="trace__milestone" href="#service-frimley-library" data-milestone="2025" data-lane="service"
+                        data-target="#service-frimley-library" data-span="May 2025 – present"
+                        data-summary="Digital support volunteer, Frimley Green Library — Saturday 1-to-1 digital help appointments."
+                        aria-label="2025: Digital support volunteer, Frimley Green Library, May 2025 – present">
+                        <circle class="trace__hit" cx="860" cy="208" r="19" />
+                        <circle class="trace__focus-ring" cx="860" cy="208" r="9" />
+                        <circle class="trace__node trace__node--minor" cx="860" cy="208" r="2.5" />
+                     </a>
+                     <a class="trace__milestone trace__milestone--present" href="#work-infovista-lead"
+                        data-milestone="2026" data-lane="work" data-target="#work-infovista-lead"
+                        data-span="May 2026 – present"
+                        data-summary="Research &amp; Innovation Lead Engineer — GenAI solution architecture and Virgin Media O2 ML PoC."
+                        aria-label="2026: Research &amp; innovation lead engineer, May 2026 – present">
+                        <circle class="trace__hit" cx="936" cy="104" r="19" />
+                        <circle class="trace__focus-ring" cx="936" cy="104" r="13.5" />
+                        <g class="trace__present">
+                           <circle cx="936" cy="104" r="9" />
+                           <circle cx="936" cy="104" r="3.5" class="trace__now" />
+                        </g>
+                     </a>
                   </g>
                </svg>
                <ol class="trace__list" role="list" aria-label="Career milestones, 2014 to 2026">
                   <li class="trace__item trace__item--study" data-lane="study">
-                     <a class="trace__link" href="#education-polimi">
+                     <a class="trace__link" href="#education-polimi" data-milestone="2014"
+                        data-target="#education-polimi" data-span="Sept 2014 – Oct 2017"
+                        data-summary="M.Sc. Energy Engineering, Politecnico di Milano — fully funded scholarship, building-systems energy modelling.">
                         <span class="trace__year">2014</span>
                         <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
                         <span class="trace__text">MSc Energy Engineering, Politecnico di Milano</span>
                      </a>
                   </li>
                   <li class="trace__item trace__item--study" data-lane="study">
-                     <a class="trace__link" href="#work-data-optima-lab">
+                     <a class="trace__link" href="#work-data-optima-lab" data-milestone="2016"
+                        data-target="#work-data-optima-lab" data-span="Oct 2016 – Oct 2017"
+                        data-summary="Research Assistant, Data Optima Lab — ~85% HVAC forecast accuracy, published in Energies (MDPI).">
                         <span class="trace__year">2016</span>
                         <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
                         <span class="trace__text">Research assistant, Data Optima Lab</span>
                      </a>
                   </li>
                   <li class="trace__item trace__item--work" data-lane="work">
-                     <a class="trace__link" href="#work-empirix-infovista">
+                     <a class="trace__link" href="#work-empirix-infovista" data-milestone="2018"
+                        data-target="#work-empirix-infovista" data-span="Feb 2018 – Apr 2021"
+                        data-summary="Data Analyst Engineer, Empirix — cloud-native SIP analytics and ~$2M STIR/SHAKEN reporting.">
                         <span class="trace__year">2018</span>
                         <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
                         <span class="trace__text">Data analyst, Empirix</span>
                      </a>
                   </li>
                   <li class="trace__item trace__item--work" data-lane="work">
-                     <a class="trace__link" href="#work-empirix-infovista">
+                     <a class="trace__link" href="#work-empirix-infovista" data-milestone="2020"
+                        data-target="#work-empirix-infovista" data-span="2020 – Mar 2023"
+                        data-summary="Scrum Master, Empirix &amp; Infovista — agile delivery alongside telecom analytics engineering.">
                         <span class="trace__year">2020</span>
                         <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
                         <span class="trace__text">Scrum master</span>
                      </a>
                   </li>
                   <li class="trace__item trace__item--work" data-lane="work">
-                     <a class="trace__link" href="#work-empirix-infovista">
+                     <a class="trace__link" href="#work-empirix-infovista" data-milestone="2021"
+                        data-target="#work-empirix-infovista" data-span="Apr 2021 – Mar 2023"
+                        data-summary="Tech Lead, Infovista — solution-package development after the April 2021 Empirix acquisition.">
                         <span class="trace__year">2021</span>
                         <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
                         <span class="trace__text">Tech lead, Infovista</span>
                      </a>
                   </li>
                   <li class="trace__item trace__item--work" data-lane="work">
-                     <a class="trace__link" href="#work-infovista-aiml">
+                     <a class="trace__link" href="#work-infovista-aiml" data-milestone="2023"
+                        data-target="#work-infovista-aiml" data-span="Mar 2023 – May 2026"
+                        data-summary="AI/ML Engineer, GenAI Solutions — proprietary agentic framework and 20–30% faster call-failure triage.">
                         <span class="trace__year">2023</span>
                         <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
                         <span class="trace__text">AI/ML engineer, Infovista</span>
                      </a>
                   </li>
                   <li class="trace__item trace__item--service" data-lane="service">
-                     <a class="trace__link" href="#service-frimley-library">
+                     <a class="trace__link" href="#service-frimley-library" data-milestone="2025"
+                        data-target="#service-frimley-library" data-span="May 2025 – present"
+                        data-summary="Digital support volunteer, Frimley Green Library — Saturday 1-to-1 digital help appointments.">
                         <span class="trace__year">2025</span>
                         <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
                         <span class="trace__text">Digital support volunteer, Frimley Green Library</span>
                      </a>
                   </li>
                   <li class="trace__item trace__item--work trace__item--present" data-lane="work">
-                     <a class="trace__link" href="#work-infovista-lead">
+                     <a class="trace__link" href="#work-infovista-lead" data-milestone="2026"
+                        data-target="#work-infovista-lead" data-span="May 2026 – present"
+                        data-summary="Research &amp; Innovation Lead Engineer — GenAI solution architecture and Virgin Media O2 ML PoC.">
                         <span class="trace__year">2026</span>
                         <span class="trace__rail" aria-hidden="true"><span class="trace__marker"></span></span>
                         <span class="trace__text">Research &amp; innovation lead engineer</span>
                      </a>
                   </li>
                </ol>
+               <p class="trace__readout" id="trace-readout" role="status" aria-live="polite" aria-atomic="true">
+                  Select a milestone to inspect its span and jump to the matching entry.
+               </p>
                <ul class="trace__legend" role="list" aria-label="Career trace lane legend">
                   <li class="trace__legend-item">
                      <svg class="trace__swatch" viewBox="0 0 28 8" width="28" height="8" aria-hidden="true"
