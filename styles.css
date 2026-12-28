@@ -874,14 +874,170 @@ b {
    max-width: 56ch;
 }
 
-.note {
+/* ------------------------------------------------------------------
+   Architecture field notes (native disclosure)
+   ------------------------------------------------------------------ */
+.field-notes {
+   margin: clamp(32px, 4vw, 48px) 0 0;
+   padding-top: clamp(26px, 3.5vw, 40px);
+   border-top: 1px solid var(--ink);
+   scroll-margin-top: var(--scroll-offset);
+}
+
+.field-notes__head {
+   margin: 0 0 18px;
+}
+
+.field-notes__title {
+   font-family: var(--mono);
+   font-size: 0.74rem;
+   font-weight: 500;
+   letter-spacing: 0.04em;
+   line-height: 1.5;
+   color: var(--ink-2);
+   margin: 0 0 6px;
+}
+
+.field-notes__intro {
+   font-size: 0.94em;
+   line-height: 1.55;
+   color: var(--ink-2);
+   margin: 0;
+}
+
+.field-note {
+   border-bottom: 1px solid var(--rule);
+}
+
+.field-notes__head + .field-note {
    border-top: 1px solid var(--rule);
-   padding-top: 14px;
-   margin: 4px 0 0;
+}
+
+.field-note__summary {
+   list-style: none;
+   display: grid;
+   grid-template-columns: 28px minmax(0, 1fr) 12px;
+   align-items: baseline;
+   gap: 14px;
+   padding: 15px 0;
+   cursor: pointer;
+   color: var(--ink);
+   transition: color 0.2s ease;
+}
+
+.field-note__summary::-webkit-details-marker {
+   display: none;
+}
+
+.field-note__summary:focus-visible {
+   outline: 2px solid var(--signal);
+   outline-offset: 3px;
+}
+
+.field-note__no {
    font-family: var(--mono);
    font-size: 0.7rem;
-   line-height: 1.7;
+   letter-spacing: 0.04em;
    color: var(--ink-3);
+   transition: color 0.2s ease;
+}
+
+.field-note__label {
+   font-size: 1.04em;
+   line-height: 1.4;
+   font-weight: 500;
+   text-decoration: underline;
+   text-decoration-thickness: 1px;
+   text-decoration-color: transparent;
+   text-underline-offset: 0.2em;
+   transition: text-decoration-color 0.2s ease;
+}
+
+.field-note__summary:hover .field-note__label {
+   text-decoration-color: var(--signal);
+}
+
+.field-note[open] > .field-note__summary .field-note__no {
+   color: var(--signal);
+}
+
+.field-note__indicator {
+   position: relative;
+   display: inline-block;
+   width: 12px;
+   height: 12px;
+   align-self: start;
+   margin-top: 0.42em;
+   color: var(--ink-3);
+   transition: color 0.2s ease;
+}
+
+.field-note__indicator::before,
+.field-note__indicator::after {
+   content: "";
+   position: absolute;
+   background: currentColor;
+}
+
+.field-note__indicator::before {
+   inset-inline: 0;
+   top: 50%;
+   height: 1px;
+   transform: translateY(-50%);
+}
+
+.field-note__indicator::after {
+   inset-block: 0;
+   left: 50%;
+   width: 1px;
+   transform: translateX(-50%);
+   transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.field-note__summary:hover .field-note__indicator,
+.field-note[open] > .field-note__summary .field-note__indicator {
+   color: var(--signal);
+}
+
+.field-note[open] > .field-note__summary .field-note__indicator::after {
+   transform: translateX(-50%) scaleY(0);
+   opacity: 0;
+}
+
+.field-note__body {
+   padding: 2px 0 20px 42px;
+   font-size: 0.96em;
+   line-height: 1.62;
+   color: var(--ink-2);
+}
+
+.field-note__body p:last-child {
+   margin-bottom: 0;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+   .field-note::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+      transition: block-size 0.22s ease, content-visibility 0.22s ease;
+      transition-behavior: allow-discrete;
+   }
+
+   .field-note:not([open])::details-content {
+      block-size: 0;
+   }
+}
+
+@media (max-width: 640px) {
+   .field-note__summary {
+      grid-template-columns: 24px minmax(0, 1fr) 12px;
+      gap: 10px;
+   }
+
+   .field-note__body {
+      padding-left: 0;
+   }
 }
 
 /* ------------------------------------------------------------------
@@ -1767,5 +1923,30 @@ b {
 
    a {
       text-decoration: none;
+   }
+
+   .field-note {
+      break-inside: avoid;
+   }
+
+   .field-note__summary {
+      grid-template-columns: 28px minmax(0, 1fr);
+      padding: 10pt 0 6pt;
+   }
+
+   .field-note__indicator {
+      display: none;
+   }
+
+   .field-note::details-content,
+   .field-note:not([open])::details-content {
+      content-visibility: visible;
+      display: block;
+      block-size: auto;
+      overflow: visible;
+   }
+
+   .field-note__body {
+      padding: 0 0 12pt 42px;
    }
 }

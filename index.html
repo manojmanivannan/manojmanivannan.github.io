@@ -426,8 +426,70 @@
                   </ul>
                </article>
 
-               <p class="note">Current work sits under NDA. I am glad to walk through the architecture and the
-                  trade-offs in conversation.</p>
+               <div class="field-notes" id="field-notes">
+                  <header class="field-notes__head">
+                     <h3 class="field-notes__title" id="field-notes-title">Architecture field notes</h3>
+                     <p class="field-notes__intro">Current work sits under NDA. These notes cover three general
+                        architectural trade-offs I am glad to discuss in conversation.</p>
+                  </header>
+
+                  <details class="field-note">
+                     <summary class="field-note__summary">
+                        <span class="field-note__no" aria-hidden="true">01</span>
+                        <span class="field-note__label">Durable execution leases over in-memory agent loops</span>
+                        <span class="field-note__indicator" aria-hidden="true"></span>
+                     </summary>
+                     <div class="field-note__body">
+                        <p>An agentic run that calls tools, writes analysis code and waits on long-running queries does
+                           not belong inside a single HTTP or WebSocket request. When a client disconnects or a worker
+                           restarts, an in-memory loop loses the chain of work and forces a cold retry.</p>
+                        <p>Persisting run state and event logs to a database, then claiming work through a time-bounded
+                           lease, separates execution from the transport layer. Reconnecting clients replay missed
+                           events and reattach to live output; stalled workers let their lease expire so another worker
+                           can recover cleanly. The cost is explicit idempotency at tool boundaries and a thicker state
+                           machine — a trade worth paying the first time a multi-minute investigation survives a network
+                           drop.</p>
+                     </div>
+                  </details>
+
+                  <details class="field-note">
+                     <summary class="field-note__summary">
+                        <span class="field-note__no" aria-hidden="true">02</span>
+                        <span class="field-note__label">Sandboxing AI-generated code at the container boundary</span>
+                        <span class="field-note__indicator" aria-hidden="true"></span>
+                     </summary>
+                     <div class="field-note__body">
+                        <p>Letting an agent write and run analysis code is often more reliable than wrapping every
+                           conceivable calculation in a hand-built tool. Running that code inside the host worker
+                           process, however, turns a prompt mistake or bad dependency into a host failure.</p>
+                        <p>Isolating execution in short-lived containers with stripped network access, read-only input
+                           mounts, memory ceilings and hard wall-clock timeouts keeps the blast radius predictable.
+                           Artefacts — tables, plots and structured summaries — cross back through a narrow, typed
+                           boundary rather than a shared filesystem. Cold-start latency and image maintenance are real
+                           overhead, so the trade-off favours pre-warmed minimal images over unrestricted runtimes.</p>
+                     </div>
+                  </details>
+
+                  <details class="field-note">
+                     <summary class="field-note__summary">
+                        <span class="field-note__no" aria-hidden="true">03</span>
+                        <span class="field-note__label">Deterministic RFC validation beside LLM reasoning</span>
+                        <span class="field-note__indicator" aria-hidden="true"></span>
+                     </summary>
+                     <div class="field-note__body">
+                        <p>Language models are strong at synthesising hypotheses across noisy logs, call ladders and
+                           incident notes, and unreliable at counting bytes, checking state-machine transitions or
+                           recalling clause-level protocol rules. Asking a model to eyeball wire-level compliance
+                           invites plausible, quietly wrong diagnoses.</p>
+                        <p>The cleaner split puts deterministic parsers and rule checks ahead of the agent: structured
+                           decoders validate signalling fields, timer bounds and specification invariants first, then
+                           hand verified anomalies and evidence spans to the reasoning loop. Maintenance shifts from
+                           prompt tuning to keeping deterministic test fixtures current, and the model stays where it
+                           earns its keep — ranking causes, correlating cross-layer symptoms and writing clear
+                           reports.</p>
+                     </div>
+                  </details>
+               </div>
             </div>
          </div>
       </section>
