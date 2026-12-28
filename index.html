@@ -1,461 +1,520 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
    <meta charset="utf-8">
-   <meta name="description" content="">
    <meta name="viewport" content="width=device-width, initial-scale=1">
-   <title>Manoj Manivannan</title>
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-   <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:300,400,600,700,800,900" rel="stylesheet">
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/railscasts.min.css">
-   <link rel="stylesheet" href="scribbler-global.css">
-   <link rel="stylesheet" href="scribbler-landing.css">
-   <link rel="stylesheet" href="scroll.css">
-   <link rel="author" href="humans.txt">
-   <link rel="shortcut icon" href="images/favicon.ico" />
-   <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+   <title>Manoj Manivannan — Research &amp; Innovation Lead Engineer, GenAI</title>
+   <meta name="description"
+      content="Manoj Manivannan is a research and innovation lead engineer and solution architect for agentic AI and machine learning at Infovista, following a decade across energy forecasting, signalling analytics and multi-agent platforms.">
+   <meta name="theme-color" content="#ECEEEB" media="(prefers-color-scheme: light)">
+   <meta name="theme-color" content="#141917" media="(prefers-color-scheme: dark)">
+   <script>
+      /* Apply a stored theme choice before first paint, so the page never
+         flashes the scheme the reader turned off. */
+      (function () {
+         try {
+            var saved = localStorage.getItem("theme");
+            if (saved === "light" || saved === "dark") {
+               document.documentElement.setAttribute("data-theme", saved);
+            }
+         } catch (error) {
+            /* storage blocked: the system preference stands */
+         }
+      })();
+   </script>
+   <meta property="og:type" content="website">
+   <meta property="og:title" content="Manoj Manivannan — Research &amp; Innovation Lead Engineer, GenAI">
+   <meta property="og:description"
+      content="Agentic systems for telecom networks, and the machine learning that watches them.">
+   <link rel="icon" href="images/favicon.ico">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&amp;display=swap">
+   <link rel="stylesheet" href="styles.css">
+   <script src="main.js" defer></script>
 </head>
 
-<body>
-   <nav>
-      <div class="logo"></div>
-      <ul class="menu">
-         <div class="menu__item toggle"><span></span></div>
-         <li class="menu__item"><a href="https://github.com/manojmanivannan" target="_blank" rel="noopener noreferrer"
-               class="link link--dark"><i class="fa fa-github"></i> Github</a></li>
-         <li class="menu__item"><a href="#contact-detail" class="link link--dark"><i class="fa fa-phone"></i> Contact
-               me</a></li>
-      </ul>
-   </nav>
-   <div class="hero">
-      <h1 class="hero__title show-on-scroll">Manoj Manivannan</h1>
-      <p class="hero__description show-on-scroll" style="letter-spacing: 4px;">
-         <i>Solution Architect &mdash; Gen AI &amp; Research Innovation</i>
-      </p>
-      <!-- <p class="show-on-scroll" style="letter-spacing: 4px;"></p> -->
-   </div>
-   <div class="hero__terminal show-on-scroll">
-      <pre>
-        <!-- Place your demo code here  -->
-        <code class="shell-session demo">manojm ~ $ </code>
-	 </pre>
-   </div>
-   <div class="fullwidth-banner">
-      <p class="banner-text">
-         <b>Solution Architect for Gen AI &amp; Research Innovation with a strong background in data analytics, machine
-            learning, and Generative AI for telecom. Proven track record of architecting agentic AI frameworks,
-            leading technical teams as a Scrum Master and Tech Lead, and delivering data-driven solutions generating
-            over $2M in sales and driving tangible business optimization.</b>
-      </p>
-   </div>
-   <div class="wrapper">
-      <div class="feature show-on-scroll">
-         <div class="section__content">
-            <p style="text-indent: 50px;">
-               I am enthusiastic about collaborating in data science, Gen AI and machine learning projects.
-            <ul>
-               <li>AgentGraph Studio — a visual IDE for building, testing and running <b>multi-agent AI workflows</b>
-                  (ReactFlow canvas, FastAPI, DSPy agents, sandboxed Python tools, streaming chat) <img
-                     style="display: inline; height: 1em;" src="images/github_icon.jpg"><b><a
-                        href="https://github.com/manojmanivannan/AgentGraphStudio" target="_blank"
-                        rel="noopener noreferrer" class="link link--dark"> here</a></b>.
-               </li>
-               <li>Data science works <img style="display: inline; height: 1em;" src="images/github_icon.jpg"><b><a
-                        href="https://github.com/manojmanivannan/DataScience" target="_blank" rel="noopener noreferrer"
-                        class="link link--dark"> here</a></b> and Prediction-Anomaly Detection <img
-                     style="display: inline; height: 1em;" src="images/github_icon.jpg"><b><a
-                        href="https://github.com/manojmanivannan/ML_PyTorch" target="_blank" rel="noopener noreferrer"
-                        class="link link--dark"> here</a></b>.
-               </li>
+<body id="top">
+   <a class="skip" href="#main">Skip to content</a>
 
-               <li>Check out a Multivariate Time-Series prediction app using LSTM <b><a
-                        href="https://share.streamlit.io/manojmanivannan/multivariatelstm/predict.py" target="_blank"
-                        rel="noopener noreferrer" class="link link--dark">here</a></b> - built using
-                  Streamlit.</li>
-            </ul>
-            <i><small>PS: Please wait a few seconds for the <a href="https://streamlit.io/" target="_blank"
-                     rel="noopener noreferrer" class="link link--dark"><b>Streamlit </b><img
-                        style="display: inline; height: 1em;" src="images/streamlit_icon.jpg"></a> app to boot
-                  up</small></i>.
+   <header class="masthead">
+      <div class="shell masthead__inner">
+         <a class="masthead__name" href="#top">Manoj Manivannan</a>
+         <div class="masthead__right">
+            <nav class="masthead__nav" aria-label="Sections">
+               <a href="#work">Work</a>
+               <a href="#figures" class="masthead__hide-sm">Figures</a>
+               <a href="#skills" class="masthead__hide-sm">Skills</a>
+               <a href="#contact">Contact</a>
+               <a href="https://github.com/manojmanivannan" class="masthead__hide-xs" target="_blank"
+                  rel="noopener noreferrer">GitHub</a>
+            </nav>
+            <button class="theme" type="button" data-theme-toggle
+               aria-label="Auto theme, following the system. Switch to Light.">
+               <span data-theme-label>Auto</span>
+            </button>
+         </div>
+      </div>
+   </header>
 
-            </p>
-         </div>
-      </div>
-   </div>
+   <main id="main">
 
-   </div>
-   <div class="wrapper">
-      <div class="installation show-on-scroll">
-         <h2 class="section__title">&#10002; Professional Experience</h2>
-      </div>
-      <div class="feature show-on-scroll">
-         <div class="feature__item">
-            <div class="section__title">
-               <h3>Infovista Ltd UK - Solution Architect, Gen AI &amp; Research Innovation</h3>
+      <section class="hero" aria-labelledby="hero-name">
+         <div class="shell hero__inner">
+            <div class="hero__text">
+               <h1 class="hero__name" id="hero-name">Manoj <br>Manivannan</h1>
+               <p class="hero__role">Research &amp; Innovation Lead Engineer, practising as a solution architect</p>
+               <p class="hero__lede">I architect agentic systems for telecom networks — the frameworks that
+                  investigate faults, read signalling and write the reports — and the machine learning that tells an
+                  operator something is wrong.</p>
             </div>
-            <div class="section__duration">
-               <h4>May 2026 - Present</h4>
-            </div>
-         </div>
-         <div class="section__content">
-            <p style="text-indent: 50px;">
-               <li>Architecting <b>agentic AI solutions</b> for telecom <b>network monitoring, planning &amp; testing</b>
-                  domains.</li>
-               <li>Driving the <b>architecture and roadmap</b> of the proprietary <b>agentic GenAI framework</b> across
-                  troubleshooting, fault analysis and report generation.</li>
-               <li>Led the <b>ML team</b> in developing an <b>anomaly detection system</b> deployed as a PoC at
-                  <b>VMO2</b>.</li>
-               <li>Partnering with <b>product management</b> to define use cases and shape product-specific agentic
-                  solutions.</li>
-            <p style="text-align: right"><i><small>* because of NDA, I can't showcase any of my works here</small></i>
-            </p>
-            </p>
-         </div>
-      </div>
-      <div class="feature show-on-scroll">
-         <div class="feature__item">
-            <div class="section__title">
-               <h3>Infovista Ltd UK - AI/ML Engineer, Gen AI Solutions</h3>
-            </div>
-            <div class="section__duration">
-               <h4>Mar 2023 - May 2026</h4>
-            </div>
-         </div>
-         <div class="section__content">
-            <p style="text-indent: 50px;">
-               <li>Built a <b>RAG pipeline</b> powering an adaptable Q&amp;A chatbot for system troubleshooting and
-                  fault analysis.</li>
-               <li>Engineered an <b>agentic GenAI framework</b>, evolving a LangGraph PoC into a proprietary platform
-                  for <b>agent orchestration</b>, with a custom layer that adds <b>context management, agent handoff,
-                     tool calling, sandboxing for AI-generated code</b>, and an isolated dashboard server — enabling
-                  prompt-driven information retrieval, automated reporting, and cross-product workflow orchestration.
-                  Incorporates <b>Agent-to-Agent (A2A) protocols</b> for third-party agent communication.</li>
-               <li>Built a <b>multi-agent system</b> that analyzes telecom call ladders and raw network packets
-                  (<b>PCAP</b>) to detect anomalies and deviations from standard operations across <b>3G/4G/5G radio
-                     signaling</b> — including RRC connections, SIP call flows, and SBC interactions — verifying RFC
-                  compliance and saving 20-30% of time previously spent on manual call failure inspection.</li>
-               <li>Delivered a <b>PoC of a chatbot with an agentic framework</b> using LangGraph in a Hackathon that led
-                  to productizing the solution and getting the company into the AI race in the telecom landscape.</li>
-            <p style="text-align: right"><i><small>* because of NDA, I can't showcase any of my works here</small></i>
-            </p>
-            </p>
-         </div>
-      </div>
-      <div class="feature show-on-scroll">
-         <div class="feature__item">
-            <div class="section__title">
-               <h3>Infovista Italy S.R.L (formerly Empirix Italy S.R.L) - Data Analyst Engineer + Tech Lead</h3>
-            </div>
-            <div class="section__duration">
-               <h4>Feb 2018 - Mar 2023</h4>
-            </div>
-         </div>
-         <div class="section__content">
-            <p style="text-indent: 50px;">
-               <li>Led the <b>design</b>, <b>development</b>, and <b>integration</b> of data adapters, analytic
-                  metrics/KPIs and aggregators on a cloud native* application to consume Google Protocol Buffer SIP
-                  stream and <b>provide business insights/reports</b> on STIR/SHAKEN for telecom service providers,
-                  generating sales of around <b>$2M in 18 months</b>.</li>
-               <li>Resolved <b>escalations</b> and root-caused critical issues on <b>Diagnostix Operational Reporting</b>
-                  (KPI dashboards &amp; databases) for customers such as <b>Vodafone UK</b> and <b>Telefónica O2</b>.
-               </li>
-               <li>Served as <b>Scrum Master</b> (since 2020), transitioning into data analytics and technical
-                  leadership roles, contributing to enterprise data solutions and AI products.</li>
-            <p style="text-align: right"><i><small>* because of NDA, I can't showcase any of my works here</small></i>
-            </p>
-            </p>
-         </div>
-      </div>
-      <div class="feature show-on-scroll">
-         <div class="feature__item">
-            <div id="dataOptima" class="section__title">
-               <h3>Data Optima Lab - Research Asst. Politecnico di Milano</h3>
-            </div>
-            <div class="section__duration">
-               <h4>Oct 2016 - Oct 2017</h4>
-            </div>
-         </div>
-         <div class="section__content">
-            <p style="text-indent: 50px;">Developed a data-driven model to forecast the energy consumption of HVAC
-               systems with around 85% accuracy.
-               Models used include Artificial Neural Networks, Support Vector Machines, and Random Forests.
-               The accuracy of short-term and long-term forecast was also compared.
-               To find out more, check the publication at <b><a href="https://www.mdpi.com/1996-1073/10/11/1905"
-                     target="_blank" rel="noopener noreferrer" class="link link--dark">MDPI</a></b>.
-               To know more about the reseach activites at Data Optima Lab, click <b><a href="http://dataoptima.it/"
-                     target="_blank" rel="noopener noreferrer" class="link link--dark">here</a></b>.
-            </p>
-            <div class="imgContainer">
-               <img class="myImg inline-photo show-on-scroll" src="images/hourAheadPred.PNG"
-                  alt="Hour Ahead AC consumption prediction"
-                  title="https://www.mdpi.com/1996-1073/10/11/1905/htm#sec5-energies-10-01905">
-               <img class="myImg inline-photo show-on-scroll" src="images/tempVsAc.PNG"
-                  alt="Hour Ahead AC consumption prediction"
-                  title="https://www.mdpi.com/1996-1073/10/11/1905/htm#sec5-energies-10-01905">
-            </div>
-         </div>
-      </div>
-      <div class="installation show-on-scroll">
-         <h2 class="section__title">&#10002; Skills</h2>
-      </div>
-      <div class="feature show-on-scroll">
-         <div class="section__content">
-            <p style="text-indent: 50px;">
-               <li><b>Languages:</b> Python (<b>LangChain</b>, Scikit-learn, pandas, numpy, matplotlib, PyTorch), SQL
-                  (Postgres, Clickhouse), Shell scripting</li>
-               <li><b>Infra & Tools:</b> <b>LangGraph</b>, <b>RAG systems</b>, Docker, Kubernetes, GCP Basics, GCP Data
-                  Engineering, Apache Spark & Airflow fundamentals</li>
-               <li><b>Operating Systems:</b> Windows & Linux</li>
-            </p>
-         </div>
-      </div>
-      <div class="installation show-on-scroll">
-         <h2 class="section__title">&#10002; Data Science & Analytics</h2>
-      </div>
-      <div class="feature show-on-scroll">
-         <div class="feature__item">
-            <div class="section__title">
-               <h3>Combined Cycle Power Plant Regression using PyTorch</h3>
-            </div>
-            <div class="section__duration" class="column">
-               <h4>Jun 2022</h4>
-            </div>
-         </div>
-         <div class="section__content">
-            <p style="text-indent: 50px;">
-               Performed an exploratory data analysis, Principle component analysis and Linear Regression (PyTorch) on
-               Combined Cycle Power Plant dataset from <b><a target="_blank" rel="noopener noreferrer"
-                     class="link link--dark"
-                     href="https://archive.ics.uci.edu/ml/datasets/Combined+Cycle+Power+Plant">UCI Machine Learning
-                     Repository</a></b>.
-               Checkout the IPython Notebook <b><a target="_blank" rel="noopener noreferrer" class="link link--dark"
-                     href="https://github.com/manojmanivannan/machine-learning-with-PyTorch/blob/master/notebooks/PowerPlant_feature_engineered_regression.ipynb">here</a></b>.
-               If you wish to run the notebook, you can do so directly from Google Colab <b><a target="_blank"
-                     rel="noopener noreferrer" class="link link--dark"
-                     href="https://colab.research.google.com/github/manojmanivannan/machine-learning-with-PyTorch/blob/master/notebooks/PowerPlant_feature_engineered_regression.ipynb">here</a></b>.
-
-            </p>
-            <p style="text-align: center;"><b><u>Data Exploration</u></b></p>
-            <div class="imgContainer">
-               <img class="myImg inline-photo show-on-scroll" style="width: 55%;"
-                  src="images/powerplant_exploration_1.png">
-               <img class="myImg inline-photo show-on-scroll" style="width: 45%;"
-                  src="images/powerplant_exploration_2.jpg">
-            </div>
-            <p style="text-align: center;"><b><u>Linear Regression</u></b></p>
-            <div class="imgContainer">
-               <img class="myImg inline-photo show-on-scroll" style="width: 33%;"
-                  src="images/powerplant_regression_1.png">
-               <img class="myImg inline-photo show-on-scroll" style="width: 26%;"
-                  src="images/powerplant_regression_2.jpg">
-               <img class="myImg inline-photo show-on-scroll" style="width: 41%;"
-                  src="images/powerplant_regression_3.jpg">
-            </div>
-         </div>
-      </div>
-      <div class="feature show-on-scroll">
-         <div class="feature__item">
-            <div class="section__title">
-               <h3>Health tracker dataset</h3>
-            </div>
-            <div class="section__duration" class="column">
-               <h4>Mar 2021</h4>
-            </div>
-         </div>
-         <div class="section__content">
-            <p style="text-indent: 50px;">
-               Performed an exploratory data analysis and Principle component analysis on health tracker dataset from my
-               online course.
-               Checkout the IPython Notebook <b><a target="_blank" rel="noopener noreferrer" class="link link--dark"
-                     href="https://github.com/manojmanivannan/DataScience/blob/master/Health-Track-Analysis/1.PCA_analysis.ipynb">here</a></b>.
-            </p>
-            <p style="text-align: center;"><b><u>Data Exploration</u></b></p>
-            <div class="imgContainer">
-               <img class="myImg inline-photo show-on-scroll" src="images/healthtracker_exploration_1.png">
-               <img class="myImg inline-photo show-on-scroll" src="images/healthtracker_exploration_2.jpg" />
-            </div>
-
-         </div>
-      </div>
-      <div class="feature show-on-scroll">
-         <div class="feature__item">
-            <div class="section__title">
-               <h3>Bike Sharing dataset</h3>
-            </div>
-            <div class="section__duration" class="column">
-               <h4>Aug 2021</h4>
-            </div>
-         </div>
-         <div class="section__content">
-            <p style="text-indent: 50px;">
-               Exploratory data analysis on Bike Sharing dataset from UCI machine learning library.
-               Checkout the IPython Notebook <b><a target="_blank" rel="noopener noreferrer" class="link link--dark"
-                     href="https://github.com/manojmanivannan/DataScience/blob/master/BikeSharing/PCA.ipynb">here</a></b>.
-            </p>
-            <p style="text-align: center;"><b><u>Data Exploration</u></b></p>
-            <div class="imgContainer">
-               <img class="myImg inline-photo show-on-scroll" style="width: 35%;"
-                  alt="Trend of bike riders Vs Temperature" src="images/bikesharing_exploration_1.jpg" />
-               <img class="myImg inline-photo show-on-scroll" style="width: 65%;"
-                  src="images/bikesharing_exploration_2.jpg" />
-            </div>
-            <p style="text-align: center;"><b><u>Regression Model</u></b></p>
-            <div class="imgContainer">
-               <img class="myImg inline-photo show-on-scroll" style="width: 30%;" alt="Spearman Correlation"
-                  src="images/spearman.png" />
-               <img class="myImg inline-photo show-on-scroll" style="width: 35%;" alt="SGD Regressor"
-                  src="images/tpot_Linear_bike.png" />
-               <img class="myImg inline-photo show-on-scroll" style="width: 35%;" alt="Linear Regressor"
-                  src="images/sklean_Linear_bike.png" />
-            </div>
-         </div>
-         <div class="feature__item">
-            <div class="section__title">
-               <h3>COVID-19 Dataset</h3>
-            </div>
-            <div class="section__duration" class="column">
-               <h4>Oct 2021</h4>
-            </div>
-         </div>
-         <div class="section__content">
-            <p style="text-indent: 50px;">
-               Exploratory data analysis on COVID-19 dataset from OWID.
-               Checkout the IPython Notebook <b><a target="_blank" rel="noopener noreferrer" class="link link--dark"
-                     href="https://github.com/manojmanivannan/DataScience/blob/master/CovidDaily/EU_covid_analysis.ipynb">here</a></b>.
-            </p>
-            <p style="text-align: center;"><b><u>Data Exploration</u></b></p>
-            <div class="imgContainer">
-               <img class="myImg inline-photo show-on-scroll" style="width: 50%;"
-                  src="images/covid_exploration_1.jpg" />
-               <img class="myImg inline-photo show-on-scroll" style="width: 50%;"
-                  src="images/covid_exploration_2.jpg" />
-            </div>
-         </div>
-         <div class="feature__item">
-            <div class="section__title">
-               <h3>Air Quality Dataset</h3>
-            </div>
-            <div class="section__duration" class="column">
-               <h4>Oct 2021</h4>
-            </div>
-         </div>
-         <div class="section__content">
-            <p style="text-indent: 50px;">
-               Time series prediction using AutoML library TPOT of Air Quality dataset.
-               Checkout the IPython Notebook <b><a target="_blank" rel="noopener noreferrer" class="link link--dark"
-                     href="https://github.com/manojmanivannan/DataScience/blob/master/Air-Quality/5.TimeSeriesTPOT.ipynb">here</a></b>.
-            </p>
-            <p style="text-align: center;"><b><u>Time Series Prediction</u></b></p>
-            <div class="imgContainer">
-               <img class="myImg inline-photo show-on-scroll" style="width: 50%;"
-                  src="images/airquality_timeseries_1.jpg" />
-               <img class="myImg inline-photo show-on-scroll" style="width: 50%;"
-                  src="images/airquality_timeseries_2.jpg" />
-            </div>
-         </div>
-         <div class="installation show-on-scroll">
-            <h2 class="section__title">&#10002; Education</h2>
-         </div>
-         <div class="feature show-on-scroll">
-            <div class="feature__item">
-               <div class="section__title">
-                  <h3>M. Sc - Energy Engg - Politecnico di Milano</h3>
+            <dl class="docmeta">
+               <div class="docmeta__row">
+                  <dt>Based</dt>
+                  <dd>United Kingdom</dd>
                </div>
-               <div class="section__duration" class="column">
-                  <h4>Sept 2014 - Oct 2017</h4>
+               <div class="docmeta__row">
+                  <dt>At</dt>
+                  <dd>Infovista</dd>
                </div>
-            </div>
-            <div class="section__content">
-               Piacenza, Italy
-            </div>
-            <div class="section__content">
-               <p style="text-indent: 50px;">Pursed my master's degree at Politecnico di Milano, Italy with a fully
-                  funded scholarship for two and half years.
-                  One of my course which dealt with analytic evaluation of building systems, especially heating and
-                  cooling got me interested data science, analytics and machine learning to perform energy consumption
-                  prediction of AC units in residential buildings.
-                  It was this time when I was associated with the <b><a href="#dataOptima" class="link link--dark">Data
-                        Optima Lab as a Research assistant</a></b>.
-               </p>
-            </div>
-            <div class="feature__item">
-               <div class="section__title">
-                  <h3>B. Sc - Mechanical Engg - Anna University</h3>
+               <div class="docmeta__row">
+                  <dt>Since</dt>
+                  <dd>2018</dd>
                </div>
-               <div class="section__duration" class="column">
-                  <h4>June 2008 - Aug 2012</h4>
+               <div class="docmeta__row">
+                  <dt>Focus</dt>
+                  <dd>Agentic AI<br>Telecom machine learning</dd>
                </div>
-            </div>
-            <div class="section__content">
-               Chennai, India
-            </div>
-            <div class="section__content">
-               <p style="text-indent: 50px;">Pursed my bachelor's degree in Mechanical engineering at Rajalakshmi
-                  Engineering College, Chennai (Affliated with Anna University). Specializing in computational fluid
-                  mechanics and design of machines.
-               </p>
+            </dl>
+         </div>
+
+         <div class="shell">
+            <figure class="trace" id="trace">
+               <svg class="trace__svg" viewBox="-64 56 1088 228" role="img" aria-labelledby="trace-title trace-desc"
+                  preserveAspectRatio="xMidYMid meet">
+                  <title id="trace-title">Career trace, 2014 to 2026</title>
+                  <desc id="trace-desc">A timing diagram with two lanes. A dotted study line runs from 2014 to
+                     2018: a master's degree at Politecnico di Milano, then a research assistantship at Data Optima
+                     Lab from 2016. A solid line carries the paid work from 2018, stepping into the telecom industry
+                     with a data analyst role at Empirix, then scrum master in 2020. Infovista
+                     completed its acquisition of Empirix on 21 April 2021; the role continued at Infovista as data
+                     analyst engineer and tech lead. Next came AI/ML engineer at Infovista in 2023, then research and
+                     innovation lead engineer in 2026, the current position. A short dashed line at the foot marks
+                     volunteering: digital support appointments at Frimley Green Library, from 2025 to the
+                     present.</desc>
+
+                  <g class="trace__axis" aria-hidden="true">
+                     <path class="trace__line" pathLength="1" d="M24 250 H936" />
+                     <line x1="24" y1="244" x2="24" y2="256" />
+                     <line x1="176" y1="244" x2="176" y2="256" />
+                     <line x1="328" y1="244" x2="328" y2="256" />
+                     <line x1="480" y1="244" x2="480" y2="256" />
+                     <line x1="556" y1="244" x2="556" y2="256" />
+                     <line x1="708" y1="244" x2="708" y2="256" />
+                     <line x1="860" y1="244" x2="860" y2="256" />
+                     <line x1="936" y1="244" x2="936" y2="256" />
+                  </g>
+
+                  <g class="trace__years" aria-hidden="true">
+                     <text x="24" y="274" text-anchor="middle">2014</text>
+                     <text x="176" y="274" text-anchor="middle">2016</text>
+                     <text x="328" y="274" text-anchor="middle">2018</text>
+                     <text x="480" y="274" text-anchor="middle">2020</text>
+                     <text x="556" y="274" text-anchor="middle">2021</text>
+                     <text x="708" y="274" text-anchor="middle">2023</text>
+                     <text x="860" y="274" text-anchor="middle">2025</text>
+                     <text x="936" y="274" text-anchor="middle">2026</text>
+                  </g>
+
+                  <g class="trace__lanes" aria-hidden="true">
+                     <path class="trace__fade trace__study" d="M24 180 H328" />
+                     <path class="trace__line" pathLength="1" d="M328 180 V104 H936" />
+                     <path class="trace__fade trace__service" d="M860 208 H936" />
+                  </g>
+
+                  <g class="trace__leaders" aria-hidden="true">
+                     <path class="trace__leader" d="M24 184.5 V189" />
+                     <path class="trace__leader" d="M176 173 V168.5" />
+                     <path class="trace__leader" d="M328 97.5 V92.5" />
+                     <path class="trace__leader" d="M480 110.5 V118" />
+                     <path class="trace__leader" d="M556 97.5 V92.5" />
+                     <path class="trace__leader" d="M708 97.5 V92.5" />
+                     <path class="trace__leader" d="M860 202 V197.5" />
+                     <path class="trace__leader" d="M936 116 V119.5" />
+                  </g>
+
+                  <g class="trace__nodes" aria-hidden="true">
+                     <circle class="trace__node" cx="24" cy="180" r="3.5" />
+                     <circle class="trace__node" cx="176" cy="180" r="3.5" />
+                     <circle class="trace__node" cx="328" cy="104" r="3.5" />
+                     <circle class="trace__node" cx="480" cy="104" r="3.5" />
+                     <circle class="trace__node" cx="556" cy="104" r="3.5" />
+                     <circle class="trace__node" cx="708" cy="104" r="3.5" />
+                     <circle class="trace__node trace__node--minor" cx="860" cy="208" r="2.5" />
+                  </g>
+
+                  <g class="trace__labels" aria-hidden="true">
+                     <text class="trace__label" x="176" y="146" text-anchor="middle">
+                        <tspan x="176" dy="0">Research assistant,</tspan>
+                        <tspan x="176" dy="16">Data Optima Lab</tspan>
+                     </text>
+                     <text class="trace__label" x="328" y="68" text-anchor="middle">
+                        <tspan x="328" dy="0">Data analyst,</tspan>
+                        <tspan x="328" dy="16">Empirix</tspan>
+                     </text>
+                     <text class="trace__label" x="556" y="68" text-anchor="middle">
+                        <tspan x="556" dy="0">Tech lead,</tspan>
+                        <tspan x="556" dy="16">Infovista</tspan>
+                     </text>
+                     <text class="trace__label" x="480" y="132" text-anchor="middle">Scrum master</text>
+                     <text class="trace__label" x="708" y="68" text-anchor="middle">
+                        <tspan x="708" dy="0">AI/ML engineer,</tspan>
+                        <tspan x="708" dy="16">Infovista</tspan>
+                     </text>
+                     <text class="trace__label" x="936" y="132" text-anchor="middle">
+                        <tspan x="936" dy="0">Research &amp; innovation</tspan>
+                        <tspan x="936" dy="16">lead engineer</tspan>
+                     </text>
+                     <text class="trace__label" x="860" y="176" text-anchor="middle">
+                        <tspan x="860" dy="0">Digital support volunteer</tspan>
+                        <tspan x="860" dy="16">Frimley Green Library</tspan>
+                     </text>
+
+                     <text class="trace__note" x="24" y="200" text-anchor="middle">
+                        <tspan x="24" dy="0">MSc Energy</tspan>
+                        <tspan x="24" dy="14">Engineering,</tspan>
+                        <tspan x="24" dy="14">Politecnico di Milano</tspan>
+                     </text>
+                  </g>
+
+                  <g class="trace__present" aria-hidden="true">
+                     <circle cx="936" cy="104" r="9" />
+                     <circle cx="936" cy="104" r="3.5" class="trace__now" />
+                  </g>
+               </svg>
+               <ol class="trace__list">
+                  <li><span>2014</span>MSc Energy Engineering, Politecnico di Milano</li>
+                  <li><span>2016</span>Research assistant, Data Optima Lab</li>
+                  <li><span>2018</span>Data analyst, Empirix</li>
+                  <li><span>2020</span>Scrum master</li>
+                  <li><span>2021</span>Tech lead, Infovista</li>
+                  <li><span>2023</span>AI/ML engineer, Infovista</li>
+                  <li><span>2025</span>Digital support volunteer, Frimley Green Library</li>
+                  <li><span>2026</span>Research &amp; innovation lead engineer</li>
+               </ol>
+               <figcaption class="trace__cap">Career trace, 2014–2026.</figcaption>
+            </figure>
+         </div>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="work-title">
+         <div class="shell section__grid">
+            <header class="section__head">
+               <span class="section__no" aria-hidden="true">01</span>
+               <h2 class="section__title" id="work-title">Work</h2>
+            </header>
+
+            <div class="section__body">
+               <article class="role">
+                  <header class="role__head">
+                     <h3 class="role__title">Research &amp; Innovation Lead Engineer</h3>
+                     <p class="role__meta">Solution architect for GenAI, Infovista, United Kingdom</p>
+                     <p class="role__dates">May 2026 – present</p>
+                  </header>
+                  <ul class="bullets">
+                     <li>Own the architecture and roadmap of the proprietary agentic GenAI framework behind
+                        troubleshooting, fault analysis and report generation, across network monitoring, planning and
+                        testing.</li>
+                     <li>Lead the machine-learning team that built an anomaly-detection system, deployed as a proof of
+                        concept at Virgin Media O2.</li>
+                     <li>Work with product management to define use cases and shape product-specific agentic
+                        solutions.</li>
+                  </ul>
+               </article>
+
+               <article class="role">
+                  <header class="role__head">
+                     <h3 class="role__title">AI/ML Engineer, GenAI Solutions</h3>
+                     <p class="role__meta">Infovista, United Kingdom</p>
+                     <p class="role__dates">Mar 2023 – May 2026</p>
+                  </header>
+                  <ul class="bullets">
+                     <li>Built the RAG pipeline behind an adaptable question-and-answer chatbot for system
+                        troubleshooting and fault analysis.</li>
+                     <li>Engineered the agentic framework: took a LangGraph proof of concept to a proprietary
+                        orchestration platform, adding context management, agent handoff, tool calling, sandboxing for
+                        AI-generated code, an isolated dashboard server and agent-to-agent protocols for third-party
+                        agents.</li>
+                     <li>Built a multi-agent system that reads telecom call ladders and raw packet captures to detect
+                        anomalies across 3G, 4G and 5G radio signalling — RRC connections, SIP call flows, SBC
+                        interactions — checking RFC compliance and cutting 20–30% of the time spent on manual
+                        call-failure inspection.</li>
+                     <li>Delivered the hackathon proof of concept that was productised into the platform above.</li>
+                  </ul>
+               </article>
+
+               <article class="role">
+                  <header class="role__head">
+                     <h3 class="role__title">Data Analyst Engineer + Tech Lead</h3>
+                     <p class="role__meta">Empirix Italy S.R.L., then Infovista Italy S.R.L., Milan<br>Acquisition
+                        completed 21 April 2021</p>
+                     <p class="role__dates">Feb 2018 – Apr 2021<br>Apr 2021 – Mar 2023</p>
+                  </header>
+                  <ul class="bullets">
+                     <li>Led design, development and integration of data adapters, KPI metrics and aggregators on a
+                        cloud-native application consuming Google Protocol Buffer SIP streams — producing
+                        STIR/SHAKEN reporting for telecom operators and around $2M in sales over 18 months.</li>
+                     <li>Root-caused critical escalations on Diagnostix Operational Reporting, the KPI dashboards and
+                        databases, for Vodafone UK and Telefónica O2.</li>
+                     <li>Scrum Master from 2020; became Tech Lead of solution-package development for customer
+                        offerings after the 2021 acquisition, alongside the Data Analyst Engineer role.</li>
+                  </ul>
+               </article>
+
+               <article class="role">
+                  <header class="role__head">
+                     <h3 class="role__title">Research Assistant, Data Optima Lab</h3>
+                     <p class="role__meta">Politecnico di Milano, Piacenza</p>
+                     <p class="role__dates">Oct 2016 – Oct 2017</p>
+                  </header>
+                  <ul class="bullets">
+                     <li>Built a data-driven model forecasting HVAC energy consumption to roughly 85% accuracy,
+                        comparing artificial neural networks, support vector machines and random forests across short
+                        and long horizons. Published in <a href="https://www.mdpi.com/1996-1073/10/11/1905"
+                           target="_blank" rel="noopener noreferrer">Energies (MDPI)</a>.</li>
+                  </ul>
+               </article>
+
+               <p class="note">Current work sits under NDA. I am glad to walk through the architecture and the
+                  trade-offs in conversation.</p>
             </div>
          </div>
-      </div>
-      <div class="keybinding show-on-scroll" id="contact-detail">
-         <ul class="keybinding__detail" style="columns: 2; -webkit-columns: 2; -moz-columns: 2;">
-            <h3 class="keybinding__title">Personal Details</h3>
-            <li><span class="keybinding__label">E-mail</span></li>
-            <li><span class="keybinding__label">Phone</span></li>
-            <li><span class="keybinding__label">linkedIn</span></li>
-            <li><span class="keybinding__label">skype</span></li>
-            <li><a href="mailto:manojm18@live.in" target="_blank" rel="noopener noreferrer"
-                  class="link link--dark">manojm18@live.in</a></li>
-            <li><a href="https://wa.me/+447341230742" rel="noopener noreferrer"
-                  class="link link--dark">+44-7341230742</a></li>
-            <li><a href="https://www.linkedin.com/in/manojmanivannan/" target="_blank" rel="noopener noreferrer"
-                  class="link link--dark">manojmanivannan21876</a></li>
-            <li><a href="skype:manojm18?call" rel="noopener noreferrer" class="link link--dark"> manojm18</a></li>
-         </ul>
+      </section>
 
-      </div>
+      <section class="section" id="figures" aria-labelledby="figures-title">
+         <div class="shell section__grid">
+            <header class="section__head">
+               <span class="section__no" aria-hidden="true">02</span>
+               <h2 class="section__title" id="figures-title">Figures</h2>
+            </header>
 
-      <!-- CONTACT me form using formspree -->
-      <form action="https://formspree.io/f/myylbbng" method="POST">
-         <div class="keybinding show-on-scroll">
-            <ul class="keybinding__detail" style="columns: 2; -webkit-columns: 2; -moz-columns: 2;">
-               <h3 class="keybinding__title">Contact me</h3>
-               <li><span class="keybinding__label">Your E-mail:</span></li>
-               <li><span class="keybinding__label">Your message:</span></li>
-               <li>
-                  <p> I will reach you soon !</p>
-               </li>
-               <li><input type="email" name="_replyto"></li>
-               <li><textarea name="message"></textarea></li>
+            <div class="section__body">
 
-               <li><button type="submit">Send</button></li>
+               <figure class="figure">
+                  <div class="plate">
+                     <button class="plate__button" type="button"
+                        data-caption="AgentGraph Studio: one conversation run, end to end."
+                        aria-label="Enlarge figure: AgentGraph Studio workflow">
+                        <img src="images/agentGraphStudio.png" width="2138" height="1574" loading="lazy"
+                           decoding="async"
+                           alt="Numbered diagram of one conversation run: the React canvas opens a websocket on FastAPI, which hands a leased durable run to a background worker; a coordinator drives a DSPy streaming ReAct loop with sandboxed Docker tools that save plots to PostgreSQL. Run events and messages stream back to the canvas, embeddings go to Qdrant and traces to MLflow.">
+                     </button>
+                  </div>
+                  <figcaption class="figcap">
+                     <span class="figcap__no">Fig. 1</span>
+                     <span class="figcap__body"><b>AgentGraph Studio.</b> A visual IDE for building, testing and
+                        running multi-agent workflows: a ReactFlow canvas, a FastAPI backend, DSPy agents, sandboxed
+                        Python tools and a streaming chat pane. The diagram traces a single conversation run, from
+                        start and reconnect through the durable-run lease to the sandbox and back out as replayed
+                        events. <a href="https://github.com/manojmanivannan/AgentGraphStudio" target="_blank"
+                           rel="noopener noreferrer">Source on GitHub</a>.</span>
+                  </figcaption>
+               </figure>
 
-            </ul>
+               <figure class="figure">
+                  <div class="plate plate--pair">
+                     <button class="plate__button" type="button"
+                        data-caption="Hour-ahead prediction of HVAC energy consumption."
+                        aria-label="Enlarge figure: hour-ahead HVAC consumption prediction">
+                        <img src="images/hourAheadPred.PNG" width="1855" height="1106" loading="lazy" decoding="async"
+                           alt="Line chart comparing predicted and measured hour-ahead air-conditioning consumption.">
+                     </button>
+                     <button class="plate__button" type="button"
+                        data-caption="Indoor temperature against energy consumption."
+                        aria-label="Enlarge figure: temperature against air-conditioning consumption">
+                        <img src="images/tempVsAc.PNG" width="1499" height="863" loading="lazy" decoding="async"
+                           alt="Scatter plot of outdoor temperature against air-conditioning energy consumption.">
+                     </button>
+                  </div>
+                  <figcaption class="figcap">
+                     <span class="figcap__no">Fig. 2</span>
+                     <span class="figcap__body"><b>Energy forecasting for HVAC systems.</b> Hour-ahead and seasonal
+                        predictions from a comparison of artificial neural networks, support vector machines and
+                        random forests, at about 85% accuracy. Published in <a
+                           href="https://www.mdpi.com/1996-1073/10/11/1905" target="_blank"
+                           rel="noopener noreferrer">Energies (MDPI), 2017</a>.</span>
+                  </figcaption>
+               </figure>
 
+               <figure class="figure">
+                  <div class="plate plate--pair">
+                     <button class="plate__button" type="button"
+                        data-caption="Correlation of principal components with casual rentals."
+                        aria-label="Enlarge figure: principal component correlations">
+                        <img src="images/spearman.png" width="864" height="864" loading="lazy" decoding="async"
+                           alt="Heatmap of Spearman correlations between eleven principal components and casual rentals.">
+                     </button>
+                     <button class="plate__button" type="button"
+                        data-caption="Predicted against actual rentals for the scikit-learn linear regressor."
+                        aria-label="Enlarge figure: predicted against actual rentals">
+                        <img src="images/sklean_Linear_bike.png" width="864" height="864" loading="lazy"
+                           decoding="async"
+                           alt="Scatter plot of predicted against actual rental counts with a regression line.">
+                     </button>
+                  </div>
+                  <figcaption class="figcap">
+                     <span class="figcap__no">Fig. 3</span>
+                     <span class="figcap__body"><b>Bike sharing.</b> Principal component analysis on the UCI
+                        bike-sharing dataset, then a linear regressor benchmarked against SGD and TPOT's automated
+                        pipeline. <a
+                           href="https://github.com/manojmanivannan/DataScience/blob/master/BikeSharing/PCA.ipynb"
+                           target="_blank" rel="noopener noreferrer">Notebook</a>.</span>
+                  </figcaption>
+               </figure>
+            </div>
          </div>
-      </form>
+      </section>
 
-      <!-- The Modal -->
-      <div id="myModal" class="modal">
+      <section class="section" id="skills" aria-labelledby="skills-title">
+         <div class="shell section__grid">
+            <header class="section__head">
+               <span class="section__no" aria-hidden="true">03</span>
+               <h2 class="section__title" id="skills-title">Skills</h2>
+            </header>
 
-         <!-- The Close Button -->
-         <span class="close" onclick="document.getElementById('myModal').style.display='none'">&times;</span>
+            <div class="section__body">
+               <dl class="spec">
+                  <div class="spec__row">
+                     <dt>Languages</dt>
+                     <dd>Python, SQL (Postgres, ClickHouse), shell scripting</dd>
+                  </div>
+                  <div class="spec__row">
+                     <dt>AI and agents</dt>
+                     <dd>LangGraph, LangChain, DSPy, RAG pipelines, agent-to-agent protocols, PyTorch, scikit-learn,
+                        pandas, NumPy</dd>
+                  </div>
+                  <div class="spec__row">
+                     <dt>Infrastructure</dt>
+                     <dd>Docker, Kubernetes, Google Cloud, Apache Spark and Airflow fundamentals</dd>
+                  </div>
+                  <div class="spec__row">
+                     <dt>Practice</dt>
+                     <dd>Solution architecture, technical leadership, Scrum Master since 2020</dd>
+                  </div>
+                  <div class="spec__row">
+                     <dt>Systems</dt>
+                     <dd>Linux, Windows</dd>
+                  </div>
+               </dl>
+            </div>
+         </div>
+      </section>
 
-         <!-- Modal Content (The Image) -->
-         <img class="modal-content" id="img01">
+      <section class="section" id="education" aria-labelledby="education-title">
+         <div class="shell section__grid">
+            <header class="section__head">
+               <span class="section__no" aria-hidden="true">04</span>
+               <h2 class="section__title" id="education-title">Education</h2>
+            </header>
 
-         <!-- Modal Caption (Image Text) -->
-         <div id="caption"></div>
+            <div class="section__body">
+               <article class="role role--tight">
+                  <header class="role__head">
+                     <h3 class="role__title">M.Sc. Energy Engineering</h3>
+                     <p class="role__meta">Politecnico di Milano, Piacenza</p>
+                     <p class="role__dates">Sept 2014 – Oct 2017</p>
+                  </header>
+                  <p class="role__text">Fully funded scholarship. A course on the analytic evaluation of building
+                     systems — heating and cooling in particular — led to forecasting the energy consumption of
+                     residential air-conditioning units, and to the research assistantship at Data Optima Lab above.</p>
+               </article>
+
+               <article class="role role--tight">
+                  <header class="role__head">
+                     <h3 class="role__title">B.Sc. Mechanical Engineering</h3>
+                     <p class="role__meta">Anna University, Rajalakshmi Engineering College, Chennai</p>
+                     <p class="role__dates">Jun 2008 – Aug 2012</p>
+                  </header>
+                  <p class="role__text">Specialised in computational fluid mechanics and the design of machines.</p>
+               </article>
+            </div>
+         </div>
+      </section>
+
+      <section class="section" id="service" aria-labelledby="service-title">
+         <div class="shell section__grid">
+            <header class="section__head">
+               <span class="section__no" aria-hidden="true">05</span>
+               <h2 class="section__title" id="service-title">Service</h2>
+            </header>
+
+            <div class="section__body">
+               <article class="role role--tight">
+                  <header class="role__head">
+                     <h3 class="role__title">Digital support volunteer</h3>
+                     <p class="role__meta">Frimley Green Library, Surrey Libraries</p>
+                     <p class="role__dates">May 2025 – present</p>
+                  </header>
+                  <p class="role__text">Saturday mornings, half-hour appointments, whoever has booked one: a
+                     tablet that will not connect, an account locked out, a CV that needs sending. I sit with them
+                     until it works.</p>
+               </article>
+            </div>
+         </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+         <div class="shell section__grid">
+            <header class="section__head">
+               <span class="section__no" aria-hidden="true">06</span>
+               <h2 class="section__title" id="contact-title">Contact</h2>
+            </header>
+
+            <div class="section__body">
+               <p class="contact__lede">The fastest route is email. I read everything and answer most things.</p>
+               <p class="contact__mail"><a href="mailto:manojm18@live.in">manojm18@live.in</a></p>
+               <ul class="links">
+                  <li><a href="https://www.linkedin.com/in/manojmanivannan/" target="_blank"
+                        rel="noopener noreferrer">LinkedIn</a></li>
+                  <li><a href="https://github.com/manojmanivannan" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </li>
+                  <li><a href="tel:+447341230742">+44 7341 230742</a></li>
+               </ul>
+
+               <form class="form" action="https://formspree.io/f/myylbbng" method="POST">
+                  <p class="form__title">Or send a note</p>
+                  <div class="field">
+                     <label for="email">Your email</label>
+                     <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"
+                        required>
+                  </div>
+                  <div class="field">
+                     <label for="message">Message</label>
+                     <textarea id="message" name="message" rows="4" placeholder="What would you like to talk about?"
+                        required></textarea>
+                  </div>
+                  <button class="button" type="submit">Send message</button>
+               </form>
+            </div>
+         </div>
+      </section>
+
+   </main>
+
+   <footer class="footer">
+      <div class="shell footer__inner">
+         <p>Last updated December 2026.</p>
+         <p>Set in Newsreader and IBM Plex Mono.</p>
       </div>
+   </footer>
 
-      <footer class="footer">Template credits: <a href="https://tympanus.net/codrops/" target="_blank"
-            class="link link--light">Codrops</a></footer>
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
-      <script>hljs.initHighlightingOnLoad();</script>
-      <script src="scribbler.js"></script>
-      <script src="show-on-scroll.js"></script>
-      <script src="gallery.js"></script>
+   <dialog class="lightbox" id="lightbox" tabindex="-1" aria-label="Enlarged figure">
+      <button class="lightbox__close" type="button" aria-label="Close enlarged figure">Close</button>
+      <img id="lightbox-img" alt="">
+      <p class="lightbox__cap" id="lightbox-cap"></p>
+   </dialog>
 </body>
 
 </html>
